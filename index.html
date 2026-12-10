@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHADOW — Traditional & Modern Japanese Store</title>
+  <meta name="description" content="SHADOW is a comprehensive Japanese online store offering handcrafted traditional and modern Japanese artifacts, kimonos, koinobori windsocks, ceramics, and samurai armor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Sticky / Overlay Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand-logo" aria-label="SHADOW Home">
+        <span class="brand-wordmark">SHADOW</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#bestsellers">SHOP</a>
+        <a href="#categories">PRODUCTS</a>
+        <a href="#instruments">INSTRUMENTS</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <div class="header-utilities">
+        <button type="button" class="utility-btn" id="openSearchBtn" aria-label="Search products">
+          <span>SEARCH</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" class="utility-btn" id="openAccountBtn">ACCOUNT</button>
+        <button type="button" class="utility-btn utility-bag" id="openBagBtn" aria-label="Open shopping bag">
+          <span>BAG</span>
+          <span class="bag-circle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="bag-count" id="bagCount">0</span>
+          </span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#bestsellers">SHOP</a>
+      <a href="#categories">PRODUCTS</a>
+      <a href="#instruments">INSTRUMENTS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Section 1: Hero Banner -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-media">
+        <img src="assets/images/hero-kimono.jpg" alt="Smiling woman wearing a vibrant traditional floral red kimono in Kyoto">
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="hero-content container">
+        <div class="hero-eyebrow">
+          <span class="hero-seal" aria-hidden="true">S</span>
+          <span>KYOTO ATELIER &bull; HANDCRAFTED JAPANESE LIVING</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="line-cream">FOR THE</span>
+          <span class="line-orange">TRADITION</span>
+          <span class="line-cream">IN ALL OF US.</span>
+        </h1>
+        <p class="hero-copy">
+          SHADOW IS A COMPREHENSIVE AND DYNAMIC JAPANESE ONLINE STORE THAT KEEPS UP WITH THE TIMES BY OFFERING YOU QUALITY JAPANESE PRODUCTS, BOTH TRADITIONAL AND MODERN. WHETHER YOU&rsquo;RE PASSIONATE ABOUT JAPANESE CULTURE OR SIMPLY LOOKING FOR AN ORIGINAL JAPANESE GIFT, YOU&rsquo;VE COME TO THE RIGHT PLACE. WE ATTACH AS MUCH IMPORTANCE TO THE QUALITY OF OUR PRODUCTS AS TO YOUR OVERALL EXPERIENCE ON OUR JAPANESE WEBSITE
+        </p>
+        <div class="hero-cta-row">
+          <a href="#bestsellers" class="btn btn-hero-outline">SHOP NOW</a>
+          <a href="#kimono-dresses" class="btn btn-hero-amber">EXPLORE KIMONOS &rarr;</a>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-pillars">
+            <div class="hero-pillar-chip">
+              <span class="pillar-num">01</span>
+              <div>
+                <strong>KYOTO ARTISANS</strong>
+                <small>Direct workshop sourcing</small>
+              </div>
+            </div>
+            <div class="hero-pillar-chip">
+              <span class="pillar-num">02</span>
+              <div>
+                <strong>FREE NOV SHIPPING</strong>
+                <small>Insured worldwide delivery</small>
+              </div>
+            </div>
+            <div class="hero-pillar-chip">
+              <span class="pillar-num">03</span>
+              <div>
+                <strong>PROVENANCE SEAL</strong>
+                <small>Signed studio authenticity</small>
+              </div>
+            </div>
+          </div>
+
+          <a href="#about" class="hero-scroll-cue" aria-label="Scroll to discover">
+            <span>SCROLL</span>
+            <span class="scroll-arrow">&darr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Redesigned Split Craftsmanship & Showroom Card -->
+    <section class="section container split-feature split-feature-elevated" id="about">
+      <div class="split-card-left bordered-card craft-atelier-card">
+        <div class="split-card-body">
+          <div class="craft-eyebrow">
+            <span class="craft-eyebrow-dot" aria-hidden="true"></span>
+            <span>KYOTO CRAFT HERITAGE &bull; EST. 2025</span>
+          </div>
+          <h2 class="display-xl">OUR BEAUTIFUL HANDCRAFTED JAPANESE PRODUCTS</h2>
+          <p class="body-copy">
+            Shadow is a comprehensive and dynamic Japanese online store uniting timeless craft with contemporary living. From kiln-fired ceramics and heritage textiles to curated artisanal gifts, every piece is vetted for material authenticity and lasting character.
+          </p>
+          <div class="craft-stats-row">
+            <div class="craft-stat-cell">
+              <strong>12+</strong>
+              <span>MASTER WORKSHOPS</span>
+            </div>
+            <div class="craft-stat-cell">
+              <strong>100%</strong>
+              <span>HAND-FINISHED CRAFT</span>
+            </div>
+            <div class="craft-stat-cell">
+              <strong>48H</strong>
+              <span>KYOTO DISPATCH</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-dark" id="bookVisitBtn">BOOK IN VISIT</button>
+            <button type="button" class="btn btn-outline" id="aboutStoryBtn">ABOUT US</button>
+          </div>
+        </div>
+      </div>
+      <div class="split-card-right media-card showroom-media-card">
+        <img src="assets/images/about-cabinet.jpg" alt="Japanese wooden interior showroom displaying handcrafted sake vessels, plates, and katana swords" loading="lazy">
+        <span class="gallery-corner-tag">ATELIER GALLERY</span>
+        <div class="showroom-overlay-badge">
+          <span class="showroom-kicker">NAKAGYO WARD &bull; KYOTO</span>
+          <strong>PRIVATE WOOD &amp; CERAMIC DISPLAY</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Bestsellers Grid -->
+    <section class="section container" id="bestsellers">
+      <div class="section-header-bar">
+        <div>
+          <span class="section-eyebrow">CURATED ARTISAN FAVORITES</span>
+          <h2 class="section-heading">BESTSELLERS</h2>
+        </div>
+        <span class="section-count-pill">3 SIGNATURE PIECES</span>
+      </div>
+      <div class="cards-grid-3">
+        <article class="product-card" data-product-id="sake-set">
+          <div class="product-media">
+            <img src="assets/images/product-sake.jpg" alt="Maneki Neko Sake Set ceramic carafe and ochoko cups" loading="lazy">
+            <span class="pill-badge">NEW</span>
+            <button type="button" class="quick-hover-add add-cart-trigger" data-product-id="sake-set">+ QUICK ADD</button>
+          </div>
+          <div class="product-info">
+            <div class="product-meta-top">
+              <span class="craft-tag">KYOTO KILN</span>
+              <span class="mini-rating">&#9733; 4.9 (84)</span>
+            </div>
+            <div class="product-title-row">
+              <h3 class="product-title">MANEKI NEKO SAKE SET</h3>
+              <span class="product-jp">CERAMICS</span>
+            </div>
+            <p class="product-desc">This complete set features a hand-glazed sake carafe (tokkuri) and matching ceramic ochoko glasses crafted in traditional kiln style.</p>
+            <div class="product-footer-row">
+              <p class="product-price">$52.88</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm quick-view-trigger" data-product-id="sake-set">VIEW MORE</button>
+                <button type="button" class="btn btn-dark btn-sm add-cart-trigger" data-product-id="sake-set">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-product-id="kyusu-teapot">
+          <div class="product-media">
+            <img src="assets/images/product-kyusu.jpg" alt="Yokode Kyusu Teapot in warm terracotta clay" loading="lazy">
+            <span class="pill-badge">BACK IN STOCK</span>
+            <button type="button" class="quick-hover-add add-cart-trigger" data-product-id="kyusu-teapot">+ QUICK ADD</button>
+          </div>
+          <div class="product-info">
+            <div class="product-meta-top">
+              <span class="craft-tag">TOKONAME CLAY</span>
+              <span class="mini-rating">&#9733; 5.0 (142)</span>
+            </div>
+            <div class="product-title-row">
+              <h3 class="product-title">YOKODE KYUSU TEAPOT</h3>
+              <span class="product-jp">TEAWARE</span>
+            </div>
+            <p class="product-desc">Handcrafted from mineral-rich Tokoname clay, this side-handled kyusu teapot brews delicate loose-leaf green teas with balanced warmth.</p>
+            <div class="product-footer-row">
+              <p class="product-price">$52.88</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm quick-view-trigger" data-product-id="kyusu-teapot">VIEW MORE</button>
+                <button type="button" class="btn btn-dark btn-sm add-cart-trigger" data-product-id="kyusu-teapot">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-product-id="calligraphy-fan">
+          <div class="product-media">
+            <img src="assets/images/product-fan.jpg" alt="Traditional Japanese folding fan" loading="lazy">
+            <span class="pill-badge">SALE</span>
+            <button type="button" class="quick-hover-add add-cart-trigger" data-product-id="calligraphy-fan">+ QUICK ADD</button>
+          </div>
+          <div class="product-info">
+            <div class="product-meta-top">
+              <span class="craft-tag">WASHI &amp; BAMBOO</span>
+              <span class="mini-rating">&#9733; 4.8 (67)</span>
+            </div>
+            <div class="product-title-row">
+              <h3 class="product-title">SHODO CALLIGRAPHY FAN</h3>
+              <span class="product-jp">ACCESSORY</span>
+            </div>
+            <p class="product-desc">Hand-brushed sumi artwork on textured washi paper mounted on carved bamboo ribs, celebrating classic Japanese folding fan artistry.</p>
+            <div class="product-footer-row">
+              <p class="product-price">$52.88</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm quick-view-trigger" data-product-id="calligraphy-fan">VIEW MORE</button>
+                <button type="button" class="btn btn-dark btn-sm add-cart-trigger" data-product-id="calligraphy-fan">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Marquee Banner 1 -->
+    <div class="section container">
+      <div class="marquee-bar" aria-label="Store promotion banner">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>SHOP NOW</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>FREE SHIPPING IN NOVEMBER</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>SHOP NOW</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>FREE SHIPPING IN NOVEMBER</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>SHOP NOW</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>FREE SHIPPING IN NOVEMBER</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>SHOP NOW</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>FREE SHIPPING IN NOVEMBER</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Shop by Category (Editorial Bento & Collection Hub) -->
+    <section class="section container categories-section" id="categories">
+      <div class="section-header-bar">
+        <div>
+          <span class="section-eyebrow">FOLKLORE, LIVING &amp; ARMORY COLLECTIONS</span>
+          <h2 class="section-heading">SHOP BY CATEGORY</h2>
+        </div>
+        <div class="inst-filter-bar" role="group" aria-label="Filter collections">
+          <button type="button" class="cat-filter-btn is-active" data-cat-filter="all">ALL (6)</button>
+          <button type="button" class="cat-filter-btn" data-cat-filter="folklore">FOLKLORE &amp; DECOR</button>
+          <button type="button" class="cat-filter-btn" data-cat-filter="atelier">ATELIER &amp; SOUND</button>
+        </div>
+      </div>
+
+      <!-- Featured 3 Tall Folklore Cards -->
+      <div class="cards-grid-3 categories-bento-grid">
+        <article class="category-card" data-category="masks" data-cat-group="folklore" tabindex="0">
+          <img src="assets/images/cat-mask.jpg" alt="Hand-painted Japanese Kitsune and Tengu festival masks" loading="lazy">
+          <div class="category-top-bar">
+            <span class="pill-outline-light">ACCESSORIES &bull; 12 ITEMS</span>
+            <span class="cat-kanji-seal">01</span>
+          </div>
+          <div class="category-overlay">
+            <div class="category-glass-box">
+              <div class="category-meta-line">
+                <span class="cat-price-pill">FROM $44.00</span>
+                <span class="cat-origin-label">KYOTO FESTIVAL ART</span>
+              </div>
+              <h3 class="category-title">JAPANESE MASK</h3>
+              <p class="category-desc">Hand-molded papier-mache kitsune and tengu festival masks painted with rich mineral pigments and sealed in satin lacquer.</p>
+              <div class="category-card-footer">
+                <span class="category-explore">EXPLORE COLLECTION</span>
+                <span class="cat-arrow-circle" aria-hidden="true">&rarr;</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="category-card" data-category="daruma" data-cat-group="folklore" tabindex="0">
+          <img src="assets/images/cat-daruma.jpg" alt="Traditional red Japanese Daruma lucky charm dolls" loading="lazy">
+          <div class="category-top-bar">
+            <span class="pill-outline-light">LUCKY CHARMS &bull; 18 ITEMS</span>
+            <span class="cat-kanji-seal">02</span>
+          </div>
+          <div class="category-overlay">
+            <div class="category-glass-box">
+              <div class="category-meta-line">
+                <span class="cat-price-pill">FROM $34.00</span>
+                <span class="cat-origin-label">TAKASAKI TALISMAN</span>
+              </div>
+              <h3 class="category-title">DARUMA DOLL</h3>
+              <p class="category-desc">Hand-painted Takasaki Daruma talismans symbolizing victory, perseverance, focus, and enduring good fortune.</p>
+              <div class="category-card-footer">
+                <span class="category-explore">EXPLORE COLLECTION</span>
+                <span class="cat-arrow-circle" aria-hidden="true">&rarr;</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="category-card" data-category="kokeshi" data-cat-group="folklore" tabindex="0">
+          <img src="assets/images/cat-kokeshi.jpg" alt="Hand-carved painted Japanese Kokeshi wooden dolls" loading="lazy">
+          <div class="category-top-bar">
+            <span class="pill-outline-light">DECORATIONS &bull; 14 ITEMS</span>
+            <span class="cat-kanji-seal">03</span>
+          </div>
+          <div class="category-overlay">
+            <div class="category-glass-box">
+              <div class="category-meta-line">
+                <span class="cat-price-pill">FROM $48.00</span>
+                <span class="cat-origin-label">NORTHERN WOODCRAFT</span>
+              </div>
+              <h3 class="category-title">KOKESHI DOLL</h3>
+              <p class="category-desc">Turned from seasoned cherry and maple wood in northern Japan, these expressive folk figurines carry centuries of warm artisanal character.</p>
+              <div class="category-card-footer">
+                <span class="category-explore">EXPLORE COLLECTION</span>
+                <span class="cat-arrow-circle" aria-hidden="true">&rarr;</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Secondary 3-Column Store Directory Strip -->
+      <div class="cards-grid-3 category-mini-grid">
+        <a href="#kimono-dresses" class="category-mini-card" data-cat-group="atelier">
+          <img src="assets/images/kimono-furisode.jpg" alt="Kimono Dress Couture collection preview" loading="lazy">
+          <div class="category-mini-info">
+            <span class="category-mini-tag">04 &bull; APPAREL &amp; SILK</span>
+            <h3>KIMONO COUTURE</h3>
+            <p>9 curated silk &amp; yukata pieces &bull; From $185</p>
+          </div>
+          <span class="cat-arrow-circle cat-arrow-dark" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="#swords" class="category-mini-card" data-cat-group="atelier">
+          <img src="assets/images/sword-uchigatana-real.jpg" alt="Hand Forged Swords collection preview" loading="lazy">
+          <div class="category-mini-info">
+            <span class="category-mini-tag">05 &bull; MASTER FORGE</span>
+            <h3>FORGED BLADES</h3>
+            <p>6 tamahagane collector pieces &bull; From $918</p>
+          </div>
+          <span class="cat-arrow-circle cat-arrow-dark" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="#instruments" class="category-mini-card" data-cat-group="atelier">
+          <img src="assets/images/inst-koto.jpg" alt="Traditional Musical Instruments collection preview" loading="lazy">
+          <div class="category-mini-info">
+            <span class="category-mini-tag">06 &bull; ACOUSTIC HERITAGE</span>
+            <h3>MUSICAL INSTRUMENTS</h3>
+            <p>4 handcrafted instruments &bull; From $340</p>
+          </div>
+          <span class="cat-arrow-circle cat-arrow-dark" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 6: Koinobori Windsocks Editorial Feature -->
+    <section class="section container split-feature" id="contact">
+      <div class="split-card-left bordered-card craft-atelier-card koinobori-intro-card">
+        <div class="split-card-body">
+          <div class="craft-eyebrow">
+            <span class="craft-eyebrow-dot" aria-hidden="true"></span>
+            <span>SEASONAL HERITAGE &bull; OUTDOOR CARP STREAMERS</span>
+          </div>
+          <h2 class="display-xl">GET BEAUTIFUL KOINOBORI WINDSOCKS</h2>
+          <p class="body-copy">
+            Bring authentic festival spirit to your entrance, balcony, or studio. Hang a classic wind-catching carp streamer beside your doorway, pair it with soft lantern light, and transform your space with timeless Japanese character.
+          </p>
+          <div class="craft-stats-row">
+            <div class="craft-stat-cell">
+              <strong>150 CM</strong>
+              <span>SIGNATURE SPAN</span>
+            </div>
+            <div class="craft-stat-cell">
+              <strong>SATIN</strong>
+              <span>ALL-WEATHER NYLON</span>
+            </div>
+            <div class="craft-stat-cell">
+              <strong>3 TONES</strong>
+              <span>BLUE &bull; PINK &bull; GREEN</span>
+            </div>
+          </div>
+          <div class="koinobori-bottom-row">
+            <div class="btn-row">
+              <button type="button" class="btn btn-dark" id="getInTouchBtn">GET IN TOUCH</button>
+              <a href="#koinobori" class="btn btn-outline">CHOOSE COLOR &darr;</a>
+            </div>
+            <img src="assets/images/koinobori-illustration.png" alt="Illustrated trio of blue, red, and green Koinobori carp windsocks on a pole" class="koinobori-illust" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="split-card-right media-card showroom-media-card">
+        <img src="assets/images/koinobori-pergola.jpg" alt="Colorful Japanese Koinobori carp windsocks hanging beneath a wooden pergola" loading="lazy">
+        <span class="gallery-corner-tag">OUTDOOR &amp; BALCONY</span>
+        <div class="showroom-overlay-badge">
+          <span class="showroom-kicker">TRADITIONAL CARP STREAMERS</span>
+          <strong>SWIVEL CLASP INCLUDED &bull; READY TO FLY</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Interactive Koinobori Spotlight & Carousel -->
+    <section class="section container koinobori-carousel-section" id="koinobori" aria-label="Koinobori Windsock Carousel">
+      <div class="koinobori-showcase-panel" id="koinoboriPanel">
+        <div class="koinobori-toolbar">
+          <div class="koinobori-size-picker" role="group" aria-label="Select Koinobori length">
+            <span class="toolbar-label">LENGTH:</span>
+            <button type="button" class="koinobori-size-btn" data-k-size="100" data-k-price="34.90">100 CM</button>
+            <button type="button" class="koinobori-size-btn is-selected" data-k-size="150" data-k-price="45.90">150 CM</button>
+            <button type="button" class="koinobori-size-btn" data-k-size="200" data-k-price="58.90">200 CM</button>
+          </div>
+
+          <div class="koinobori-swatches" role="tablist" aria-label="Select Koinobori color">
+            <button type="button" class="koinobori-swatch-btn" data-k-index="0" role="tab" aria-selected="false">
+              <span class="swatch-dot swatch-blue" aria-hidden="true"></span>
+              <span>INDIGO</span>
+            </button>
+            <button type="button" class="koinobori-swatch-btn is-active" data-k-index="1" role="tab" aria-selected="true">
+              <span class="swatch-dot swatch-pink" aria-hidden="true"></span>
+              <span>BLOSSOM</span>
+            </button>
+            <button type="button" class="koinobori-swatch-btn" data-k-index="2" role="tab" aria-selected="false">
+              <span class="swatch-dot swatch-green" aria-hidden="true"></span>
+              <span>BAMBOO</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="koinobori-stage">
+          <div class="koinobori-slide-slot slot-left" data-action="prev" role="button" tabindex="0" aria-label="Previous Koinobori color">
+            <span class="koinobori-bg-measure" id="koinoboriLeftMeasure">150 <em>cm</em></span>
+            <img id="koinoboriLeftImg" src="assets/images/koinobori-blue.png" alt="Blue Koinobori preview">
+          </div>
+
+          <button type="button" class="carousel-arrow arrow-prev" id="koinoboriPrevBtn" aria-label="Previous Koinobori">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+
+          <div class="koinobori-slide-slot slot-center" id="koinoboriCenterSlot">
+            <span class="koinobori-bg-measure measure-active" id="koinoboriCenterMeasure">150 <em>cm</em></span>
+            <img id="koinoboriCenterImg" src="assets/images/koinobori-pink.png" alt="Koinobori Pink 150cm carp windsock">
+          </div>
+
+          <button type="button" class="carousel-arrow arrow-next" id="koinoboriNextBtn" aria-label="Next Koinobori">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <div class="koinobori-slide-slot slot-right" data-action="next" role="button" tabindex="0" aria-label="Next Koinobori color">
+            <span class="koinobori-bg-measure" id="koinoboriRightMeasure">150 <em>cm</em></span>
+            <img id="koinoboriRightImg" src="assets/images/koinobori-green.png" alt="Green Koinobori preview">
+          </div>
+        </div>
+
+        <div class="koinobori-details">
+          <span class="koinobori-edition-pill" id="koinoboriEdition">EDITION 02 / 03 &bull; 150 CM</span>
+          <h3 class="koinobori-name" id="koinoboriTitle">KOINOBORI PINK</h3>
+          <p class="koinobori-subtitle" id="koinoboriDesc">
+            This Large Pink Koinobori Is A True Symbol Of Children&rsquo;s Celebrations In Japan And Instantly Changes The Mood Of Any Room.
+          </p>
+          <div class="koinobori-spec-strip">
+            <span>UV-RESISTANT DYE</span>
+            <span>ROTATING SWIVEL RING</span>
+            <span>INDOOR &amp; OUTDOOR</span>
+          </div>
+          <div class="koinobori-buy-row">
+            <p class="koinobori-price" id="koinoboriPrice">$45.90</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline" id="koinoboriViewBtn">VIEW DETAILS</button>
+              <button type="button" class="btn btn-dark" id="koinoboriBuyBtn">BUY NOW &mdash; ADD TO BAG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Marquee Banner 2 -->
+    <div class="section container">
+      <div class="marquee-bar" aria-label="Store promotion banner">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>SHOP NOW</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>FREE SHIPPING IN NOVEMBER</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>SHOP NOW</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>FREE SHIPPING IN NOVEMBER</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>SHOP NOW</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>FREE SHIPPING IN NOVEMBER</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>SHOP NOW</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+            <span>FREE SHIPPING IN NOVEMBER</span>
+            <svg class="daruma-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 4C11 4 5 11.5 5 21C5 30.5 10.5 36 20 36C29.5 36 35 30.5 35 21C35 11.5 29 4 20 4Z"/>
+              <path d="M11.5 14C13.5 10.5 26.5 10.5 28.5 14C29.5 15.8 29 21 26.5 22.5C23.5 24 16.5 24 13.5 22.5C11 21 10.5 15.8 11.5 14Z"/>
+              <circle cx="15.5" cy="17.5" r="2"/>
+              <circle cx="24.5" cy="17.5" r="2"/>
+              <path d="M15 21C17.5 19.5 22.5 19.5 25 21"/>
+              <path d="M10 27C14 29 26 29 30 27"/>
+              <path d="M14 31.5V35.5M20 30.5V36M26 31.5V35.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 9: Get Beautiful Kimono Accessories -->
+    <section class="section container kimono-section" id="kimono-accessories" aria-label="Get Beautiful Kimono Accessories">
+      <div class="kimono-atelier-header">
+        <div class="kimono-header-main">
+          <span class="section-eyebrow">KYOTO ATTIRE &amp; SEASONAL STYLING</span>
+          <h2 class="section-heading">GET BEAUTIFUL KIMONO ACCESSORIES</h2>
+          <p class="kimono-lead-copy">
+            Traditional yukata and ceremonial silk ensembles curated for cherry blossom walks, lantern festivals, tea gatherings, and formal celebrations — finished with lacquered hair ornaments, split-toe cotton tabi, and hand-woven footwear.
+          </p>
+        </div>
+
+        <div class="kimono-occasion-dock" role="region" aria-label="Occasion styling presets">
+          <span class="kimono-dock-label">STYLING MODE</span>
+          <div class="kimono-occasion-pills" role="group" aria-label="Filter accessories by occasion">
+            <button type="button" class="kimono-occasion-btn is-active" data-occasion="festival" aria-pressed="true">FESTIVAL STROLL</button>
+            <button type="button" class="kimono-occasion-btn" data-occasion="blossom" aria-pressed="false">BLOSSOM WALK</button>
+            <button type="button" class="kimono-occasion-btn" data-occasion="tea" aria-pressed="false">TEA SALON</button>
+          </div>
+          <p class="kimono-occasion-note" id="kimonoOccasionNote">Recommended: Red Wagasa Parasol &amp; Wooden Geta for lantern-lit temple promenades.</p>
+        </div>
+      </div>
+
+      <div class="kimono-studio-grid">
+        <!-- Tier 1: Balanced Top Lookbook Row (Stage Left + 4-Piece Studio Vault Right) -->
+        <div class="kimono-top-row">
+          <!-- Left Column: Sculpted Kyoto Lookbook Stage -->
+          <div class="kimono-stage-card" id="kimonoStageCard" data-active-occasion="festival">
+            <div class="kimono-stage-topbar">
+              <span class="kimono-stage-pill">LOOK 01 &bull; KYOTO ENSEMBLE</span>
+              <span class="kimono-stage-count">4 ARTISAN PIECES &bull; HOVER TO SYNC</span>
+            </div>
+
+            <div class="kimono-figure-wrap">
+              <div class="kimono-stage-halo" aria-hidden="true"></div>
+              <img src="assets/images/kimono-umbrella.png" alt="Woman wearing a cream floral kimono with dark embroidered obi and red wagasa parasol" class="kimono-figure-img" loading="lazy">
+
+              <!-- Hotspot 1: Wagasa Top-Left -->
+              <div class="hotspot-group hotspot-tl is-recommended" data-piece-key="wagasa">
+                <button type="button" class="hotspot-card quick-view-trigger" data-product-id="wagasa-parasol" data-sync-piece="wagasa" aria-label="Inspect Red Wagasa Parasol">
+                  <img src="assets/images/acc-wagasa.jpg" alt="Red Wagasa bamboo parasol" class="hotspot-thumb hotspot-thumb--studio">
+                  <span class="hotspot-meta">
+                    <small>Parasol</small>
+                    <strong>WAGASA UMBRELLA</strong>
+                    <span>$68.00</span>
+                  </span>
+                  <span class="hotspot-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <span class="hotspot-dot" aria-hidden="true"></span>
+              </div>
+
+              <!-- Hotspot 2: Kanzashi Pin Top-Right -->
+              <div class="hotspot-group hotspot-tr" data-piece-key="kanzashi">
+                <span class="hotspot-dot" aria-hidden="true"></span>
+                <button type="button" class="hotspot-card quick-view-trigger" data-product-id="kanzaishi-pin" data-sync-piece="kanzashi" aria-label="Inspect Kanzashi Floral Hairpin">
+                  <img src="assets/images/acc-kanzashi.jpg" alt="Crimson silk Kanzashi floral hairpin" class="hotspot-thumb hotspot-thumb--studio">
+                  <span class="hotspot-meta">
+                    <small>Hair Ornament</small>
+                    <strong>KANZASHI PIN</strong>
+                    <span>$26.50</span>
+                  </span>
+                  <span class="hotspot-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+
+              <!-- Hotspot 3: Tabi Socks Bottom-Left -->
+              <div class="hotspot-group hotspot-bl" data-piece-key="tabi">
+                <button type="button" class="hotspot-card quick-view-trigger" data-product-id="tobi-socks" data-sync-piece="tabi" aria-label="Inspect White Cotton Tabi Socks">
+                  <img src="assets/images/acc-tabi.jpg" alt="White cotton Tabi socks" class="hotspot-thumb hotspot-thumb--studio">
+                  <span class="hotspot-meta">
+                    <small>Footwear</small>
+                    <strong>TABI SOCKS</strong>
+                    <span>$18.50</span>
+                  </span>
+                  <span class="hotspot-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <span class="hotspot-dot" aria-hidden="true"></span>
+              </div>
+
+              <!-- Hotspot 4: Wooden Geta / Zori Bottom-Right -->
+              <div class="hotspot-group hotspot-br is-recommended" data-piece-key="geta">
+                <span class="hotspot-dot" aria-hidden="true"></span>
+                <button type="button" class="hotspot-card quick-view-trigger" data-product-id="wooden-geta" data-sync-piece="geta" aria-label="Inspect Wooden Geta Sandals">
+                  <img src="assets/images/acc-zori.jpg" alt="Woven Zori and Geta kimono sandals" class="hotspot-thumb hotspot-thumb--studio">
+                  <span class="hotspot-meta">
+                    <small>Sandals</small>
+                    <strong>WOODEN GETA</strong>
+                    <span>$30.58</span>
+                  </span>
+                  <span class="hotspot-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="kimono-stage-footer">
+              <div class="kimono-bundle-meta">
+                <span class="kimono-bundle-eyebrow">COMPLETE 4-PIECE STYLING SET</span>
+                <strong class="kimono-bundle-price">$143.58</strong>
+              </div>
+              <div class="kimono-stage-actions">
+                <button type="button" class="btn-outline kimono-set-btn" id="addKimonoSetBtn">ADD FULL SET</button>
+                <a href="#kimono-dresses" class="kimono-dresses-jump">BROWSE KIMONOS &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 4-Piece Curated Finishing Essentials Vault -->
+          <div class="kimono-atelier-box">
+            <div class="atelier-box-head">
+              <div>
+                <span class="atelier-box-eyebrow">FINISHING PIECES</span>
+                <h3 class="atelier-box-title">CURATED ACCESSORIES</h3>
+              </div>
+              <span class="atelier-count-pill">04 ESSENTIALS</span>
+            </div>
+
+            <div class="accessory-list">
+              <button type="button" class="accessory-row quick-view-trigger is-recommended" data-product-id="wagasa-parasol" data-sync-piece="wagasa">
+                <span class="accessory-thumb-frame accessory-thumb-frame--studio">
+                  <img src="assets/images/acc-wagasa.jpg" alt="Crimson oiled-washi Wagasa umbrella" loading="lazy">
+                </span>
+                <div class="accessory-text">
+                  <div class="accessory-meta-top">
+                    <span class="accessory-tag">OILED WASHI CANOPY</span>
+                    <strong class="accessory-price">$68.00</strong>
+                  </div>
+                  <h4>WAGASA PARASOL</h4>
+                  <p>Vermilion oiled-washi paper ribs anchored on black-lacquered bamboo for serene promenade shade.</p>
+                </div>
+                <span class="accessory-row-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <button type="button" class="accessory-row quick-view-trigger" data-product-id="kanzaishi-pin" data-sync-piece="kanzashi">
+                <span class="accessory-thumb-frame accessory-thumb-frame--studio">
+                  <img src="assets/images/acc-kanzashi.jpg" alt="Crimson folded silk Kanzashi hairpin" loading="lazy">
+                </span>
+                <div class="accessory-text">
+                  <div class="accessory-meta-top">
+                    <span class="accessory-tag">TSUMAMI SILK</span>
+                    <strong class="accessory-price">$26.50</strong>
+                  </div>
+                  <h4>KANZASHI HAIRPIN</h4>
+                  <p>Hand-folded crimson silk tsumami petals crowned with pearls on twin hairpin prongs.</p>
+                </div>
+                <span class="accessory-row-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <button type="button" class="accessory-row quick-view-trigger" data-product-id="tobi-socks" data-sync-piece="tabi">
+                <span class="accessory-thumb-frame accessory-thumb-frame--studio">
+                  <img src="assets/images/acc-tabi.jpg" alt="White cotton split-toe Tabi socks" loading="lazy">
+                </span>
+                <div class="accessory-text">
+                  <div class="accessory-meta-top">
+                    <span class="accessory-tag">KOHAZE COTTON</span>
+                    <strong class="accessory-price">$18.50</strong>
+                  </div>
+                  <h4>WHITE COTTON TABI</h4>
+                  <p>Crisp split-toe cotton socks reinforced for zori and geta straps with brass ankle clasps.</p>
+                </div>
+                <span class="accessory-row-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <button type="button" class="accessory-row quick-view-trigger is-recommended" data-product-id="zori-sandals" data-sync-piece="geta">
+                <span class="accessory-thumb-frame accessory-thumb-frame--studio">
+                  <img src="assets/images/acc-zori.jpg" alt="Braided Zori woven rush kimono sandals" loading="lazy">
+                </span>
+                <div class="accessory-text">
+                  <div class="accessory-meta-top">
+                    <span class="accessory-tag">WOVEN RUSH</span>
+                    <strong class="accessory-price">$38.00</strong>
+                  </div>
+                  <h4>BRAIDED ZORI</h4>
+                  <p>Breathable woven igusa grass soles topped with champagne silk hanao straps for ceremonial comfort.</p>
+                </div>
+                <span class="accessory-row-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tier 2: Full-Width 360° Silhouette Turnaround Studio -->
+        <div class="kimono-atelier-box turnaround-card turnaround-wide-card" id="kimonoTurnaroundCard">
+          <div class="turnaround-wide-visual">
+            <div class="turnaround-stage-frame" data-active-view="all">
+              <img src="assets/images/turnaround-all.png" alt="Three turnaround views showing back, side with parasol, and front with folding fan of the floral kimono" loading="lazy">
+              <div class="turnaround-focus-curtain">
+                <button type="button" class="turnaround-zone" data-turn-trigger="back" aria-label="Focus Back Obi Knot view"></button>
+                <button type="button" class="turnaround-zone" data-turn-trigger="side" aria-label="Focus Wagasa Profile view"></button>
+                <button type="button" class="turnaround-zone" data-turn-trigger="front" aria-label="Focus Sensu Fan Front view"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="turnaround-wide-inspector">
+            <div class="atelier-box-head turnaround-wide-head">
+              <div>
+                <span class="atelier-box-eyebrow">SILHOUETTE STUDY</span>
+                <h3 class="atelier-box-title">360&deg; DRAPE &amp; TURNAROUND</h3>
+              </div>
+              <div class="turnaround-angle-tabs" role="group" aria-label="Turnaround study angles">
+                <button type="button" class="turnaround-angle-btn is-active" data-turn-view="all">ALL</button>
+                <button type="button" class="turnaround-angle-btn" data-turn-view="back">BACK</button>
+                <button type="button" class="turnaround-angle-btn" data-turn-view="side">SIDE</button>
+                <button type="button" class="turnaround-angle-btn" data-turn-view="front">FRONT</button>
+              </div>
+            </div>
+
+            <div class="turnaround-caption-bar">
+              <button type="button" class="turnaround-step is-highlighted" data-turn-trigger="back">
+                <small>01</small>
+                <span>BACK OBI KNOT</span>
+              </button>
+              <button type="button" class="turnaround-step is-highlighted" data-turn-trigger="side">
+                <small>02</small>
+                <span>WAGASA PROFILE</span>
+              </button>
+              <button type="button" class="turnaround-step is-highlighted" data-turn-trigger="front">
+                <small>03</small>
+                <span>SENSU FAN FRONT</span>
+              </button>
+            </div>
+
+            <p class="turnaround-detail-note" id="turnaroundDetailNote">
+              Full 360-degree editorial drape study showing hand-tied obi geometry, parasol balance, and folding fan posture.
+            </p>
+
+            <div class="turnaround-wide-footer">
+              <span class="turnaround-tailor-tag">NAGOYA OBI &bull; HAND-FINISHED KYOTO SILHOUETTE</span>
+              <a href="#kimono-dresses" class="couture-pair-link">PAIR WITH KIMONO DRESSES &darr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9B: Kimono Dress Couture Collection -->
+    <section class="section container kimono-dresses-section" id="kimono-dresses" aria-label="Kimono Dress Collection">
+      <div class="couture-header-bar">
+        <div class="couture-header-main">
+          <span class="section-eyebrow">KYOTO SILK &amp; SHIBORI TAILORING</span>
+          <h2 class="section-heading">KIMONO DRESS COLLECTION</h2>
+          <p class="couture-lead-copy">
+            Hand-loomed Nishijin brocade obi sashes and seasonal silhouettes tailored for ceremonial milestones, tea receptions, and summer lantern evenings.
+          </p>
+        </div>
+
+        <div class="couture-controls-dock">
+          <div class="dress-filter-bar" role="group" aria-label="Filter kimono silhouettes">
+            <button type="button" class="dress-filter-btn is-active" data-dress-filter="all">ALL SILHOUETTES (3)</button>
+            <button type="button" class="dress-filter-btn" data-dress-filter="formal">SILK FORMAL (2)</button>
+            <button type="button" class="dress-filter-btn" data-dress-filter="yukata">SUMMER YUKATA (1)</button>
+          </div>
+          <div class="couture-dock-links">
+            <button type="button" class="couture-guide-btn" id="kimonoSizeGuideBtn">TAILORING &amp; SIZE GUIDE</button>
+            <a href="#kimono-accessories" class="couture-pair-link">PAIR ACCESSORIES &uarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kimono-couture-runway kimono-dress-grid">
+        <!-- Featured Signature Card: Look 01 Furisode -->
+        <article class="dress-card dress-card--featured" data-dress-type="formal" data-product-id="furisode-crimson">
+          <div class="dress-media dress-media--portrait">
+            <img src="assets/images/kimono-furisode.jpg" alt="Crimson Crane Furisode silk kimono dress with gold brocade obi" loading="lazy">
+            <span class="pill-badge">01 &bull; SIGNATURE FURISODE</span>
+            <span class="dress-silk-tag">CHIRIMEN SILK</span>
+          </div>
+
+          <div class="dress-body dress-body--featured">
+            <div class="dress-head-row">
+              <div>
+                <span class="dress-kicker">CEREMONIAL SILK EDITION &bull; NISHIJIN OBI INCLUDED</span>
+                <h3>CRIMSON CRANE FURISODE</h3>
+              </div>
+              <p class="dress-price">$480.00</p>
+            </div>
+
+            <p class="product-desc">
+              Full-length ceremonial crimson chirimen silk kimono accented with gold-thread crane medallions, cascading sleeve tailoring, and a hand-woven brocade obi sash.
+            </p>
+
+            <dl class="couture-spec-grid">
+              <div><dt>FABRIC</dt><dd>HEAVY CHIRIMEN SILK</dd></div>
+              <div><dt>SASH</dt><dd>NISHIJIN BROCADE OBI</dd></div>
+              <div><dt>ATELIER</dt><dd>KYOTO DYE HOUSE</dd></div>
+            </dl>
+
+            <div class="dress-customizers">
+              <div class="dress-control-group">
+                <span class="dress-control-label">TAILOR SIZE</span>
+                <div class="dress-size-row" role="group" aria-label="Select Furisode size">
+                  <button type="button" class="size-pill" data-size="S">S</button>
+                  <button type="button" class="size-pill is-selected" data-size="M">M</button>
+                  <button type="button" class="size-pill" data-size="L">L</button>
+                </div>
+              </div>
+
+              <div class="dress-control-group">
+                <span class="dress-control-label">OBI SASH PAIRING</span>
+                <div class="dress-obi-row" role="group" aria-label="Select Furisode obi pairing">
+                  <button type="button" class="obi-pill is-selected" data-obi="Gold Crane Obi">
+                    <span class="obi-swatch" style="background: #D4A24E;"></span>
+                    <span>GOLD CRANE</span>
+                  </button>
+                  <button type="button" class="obi-pill" data-obi="Obsidian Brocade Obi">
+                    <span class="obi-swatch" style="background: #242424;"></span>
+                    <span>OBSIDIAN</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-footer-row dress-footer-bar">
+              <button type="button" class="btn btn-outline btn-sm quick-view-trigger" data-product-id="furisode-crimson">VIEW DETAILS</button>
+              <button type="button" class="btn btn-dark dress-add-btn" data-product-id="furisode-crimson">ADD TO BAG &bull; $480.00</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Companion 2-Column Couture Pair -->
+        <div class="kimono-pair-grid" id="kimonoPairGrid">
+          <article class="dress-card" data-dress-type="formal" data-product-id="homongi-sakura">
+            <div class="dress-media">
+              <img src="assets/images/kimono-homongi.jpg" alt="Sakura Gold Homongi formal cream and blush silk kimono dress" loading="lazy">
+              <span class="pill-badge">02 &bull; LIMITED RUN</span>
+              <span class="dress-silk-tag">FORMAL SILK</span>
+            </div>
+            <div class="dress-body">
+              <div class="dress-head-row">
+                <div>
+                  <span class="dress-kicker">BLUSH SILK &bull; GOLD LEAF BLOSSOMS</span>
+                  <h3>SAKURA GOLD HOMONGI</h3>
+                </div>
+                <p class="dress-price">$395.00</p>
+              </div>
+              <p class="product-desc">Luminous pale-cream and blush-dyed silk robe featuring continuous cherry blossom brushwork paired with a champagne-gold sash.</p>
+
+              <div class="dress-customizers">
+                <div class="dress-control-group">
+                  <span class="dress-control-label">SIZE</span>
+                  <div class="dress-size-row" role="group" aria-label="Select Homongi size">
+                    <button type="button" class="size-pill" data-size="S">S</button>
+                    <button type="button" class="size-pill is-selected" data-size="M">M</button>
+                    <button type="button" class="size-pill" data-size="L">L</button>
+                  </div>
+                </div>
+                <div class="dress-control-group">
+                  <span class="dress-control-label">OBI</span>
+                  <div class="dress-obi-row" role="group" aria-label="Select Homongi obi pairing">
+                    <button type="button" class="obi-pill is-selected" data-obi="Champagne Obi">
+                      <span class="obi-swatch" style="background: #E2CDA9;"></span>
+                      <span>CHAMPAGNE</span>
+                    </button>
+                    <button type="button" class="obi-pill" data-obi="Blush Silk Obi">
+                      <span class="obi-swatch" style="background: #DDA7A4;"></span>
+                      <span>BLUSH</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-footer-row dress-footer-bar">
+                <button type="button" class="btn btn-outline btn-sm quick-view-trigger" data-product-id="homongi-sakura">VIEW</button>
+                <button type="button" class="btn btn-dark btn-sm dress-add-btn" data-product-id="homongi-sakura">ADD TO BAG &bull; $395.00</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dress-card" data-dress-type="yukata" data-product-id="yukata-indigo">
+            <div class="dress-media dress-media--portrait">
+              <img src="assets/images/kimono-yukata.jpg" alt="Indigo Arimatsu Shibori Yukata dress with mustard obi sash" loading="lazy">
+              <span class="pill-badge">03 &bull; SUMMER EDITION</span>
+              <span class="dress-silk-tag">ARIMATSU COTTON</span>
+            </div>
+            <div class="dress-body">
+              <div class="dress-head-row">
+                <div>
+                  <span class="dress-kicker">HAND-TIED SHIBORI &bull; HANHABA OBI</span>
+                  <h3>INDIGO SHIBORI YUKATA</h3>
+                </div>
+                <p class="dress-price">$185.00</p>
+              </div>
+              <p class="product-desc">Breathable hand-dyed Arimatsu shibori indigo cotton yukata paired with a woven mustard-gold half-width obi for summer evenings.</p>
+
+              <div class="dress-customizers">
+                <div class="dress-control-group">
+                  <span class="dress-control-label">SIZE</span>
+                  <div class="dress-size-row" role="group" aria-label="Select Yukata size">
+                    <button type="button" class="size-pill" data-size="S">S</button>
+                    <button type="button" class="size-pill is-selected" data-size="M">M</button>
+                    <button type="button" class="size-pill" data-size="L">L</button>
+                  </div>
+                </div>
+                <div class="dress-control-group">
+                  <span class="dress-control-label">OBI</span>
+                  <div class="dress-obi-row" role="group" aria-label="Select Yukata obi pairing">
+                    <button type="button" class="obi-pill is-selected" data-obi="Mustard Linen Obi">
+                      <span class="obi-swatch" style="background: #CFA246;"></span>
+                      <span>MUSTARD</span>
+                    </button>
+                    <button type="button" class="obi-pill" data-obi="Indigo Wave Obi">
+                      <span class="obi-swatch" style="background: #2C4166;"></span>
+                      <span>INDIGO</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-footer-row dress-footer-bar">
+                <button type="button" class="btn btn-outline btn-sm quick-view-trigger" data-product-id="yukata-indigo">VIEW</button>
+                <button type="button" class="btn btn-dark btn-sm dress-add-btn" data-product-id="yukata-indigo">ADD TO BAG &bull; $185.00</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: Unleash Your Samurai Spirit -->
+    <section class="section container samurai-spirit-section" id="samurai-spirit" aria-label="Unleash Your Samurai Spirit">
+      <div class="samurai-spirit-panel">
+        <div class="samurai-spirit-text">
+          <div class="samurai-eyebrow-row">
+            <span class="samurai-archive-badge">MARTIAL HERITAGE ARCHIVE</span>
+            <span class="samurai-lineage-meta">EDO PERIOD LINEAGE &bull; KYOTO &amp; SEKI</span>
+          </div>
+
+          <h2 class="samurai-spirit-heading">
+            <span class="samurai-line-top">
+              <span>UNLEASH YOUR</span>
+              <span class="vertical-tag">HERITAGE</span>
+            </span>
+            <span class="samurai-line-bottom">SAMURAI SPIRIT</span>
+          </h2>
+
+          <p class="samurai-spirit-lead">
+            From hand-woven mountain reed kasa hats and tailored indigo-olive kimono garments to hand-forged tamahagane blades, our martial collection unites centuries of discipline with enduring Kyoto craftsmanship.
+          </p>
+
+          <!-- Interactive Bushido Craft Pillars -->
+          <div class="samurai-pillars" role="group" aria-label="Explore Samurai Craft Disciplines">
+            <button type="button" class="samurai-pillar-btn is-active" data-samurai-pillar="kasa" aria-pressed="true">01 &bull; KASA &amp; GARB</button>
+            <button type="button" class="samurai-pillar-btn" data-samurai-pillar="blade" aria-pressed="false">02 &bull; TAMAHAGANE BLADE</button>
+            <button type="button" class="samurai-pillar-btn" data-samurai-pillar="armor" aria-pressed="false">03 &bull; CLAN ARMOR</button>
+          </div>
+
+          <div class="samurai-pillar-brief" id="samuraiPillarBrief">
+            <strong id="samuraiBriefTitle">WOVEN SUGEGASA &amp; HEAVY-WEAVE KIMONO</strong>
+            <p id="samuraiBriefDesc">Shaded circular reed weaving paired with structured cotton-linen robes designed for fluid posture and travel poise.</p>
+          </div>
+
+          <div class="samurai-specs-row">
+            <div class="samurai-spec-tile">
+              <span class="samurai-spec-label">FOLDED STEEL</span>
+              <strong class="samurai-spec-value">12,000+ LAYERS</strong>
+            </div>
+            <div class="samurai-spec-tile">
+              <span class="samurai-spec-label">GARMENT WEAVE</span>
+              <strong class="samurai-spec-value">420 GSM COTTON</strong>
+            </div>
+            <div class="samurai-spec-tile">
+              <span class="samurai-spec-label">FORGE ORIGIN</span>
+              <strong class="samurai-spec-value">SEKI &amp; KYOTO</strong>
+            </div>
+          </div>
+
+          <div class="samurai-actions-row">
+            <a href="#swords" class="btn btn-dark samurai-primary-btn">EXPLORE FORGED BLADES &rarr;</a>
+            <button type="button" class="btn btn-outline quick-view-trigger" data-product-id="uchigatana">INSPECT UCHIGATANA</button>
+          </div>
+        </div>
+
+        <div class="samurai-spirit-figure-stage">
+          <div class="samurai-sun-disc" aria-hidden="true"></div>
+          <div class="samurai-orbit-ring" aria-hidden="true"></div>
+
+          <div class="samurai-spirit-figure">
+            <img src="assets/images/samurai-kasa.png" alt="Samurai in woven kasa hat and olive kimono drawing a katana" loading="lazy">
+          </div>
+
+          <!-- Synchronized Heritage Callouts -->
+          <div class="samurai-callout samurai-callout--kasa is-active" data-samurai-callout="kasa">
+            <span class="samurai-callout-dot" aria-hidden="true"></span>
+            <span class="samurai-callout-body">
+              <small>HEADGEAR CRAFT</small>
+              <strong>HAND-WOVEN KASA</strong>
+            </span>
+          </div>
+
+          <button type="button" class="samurai-callout samurai-callout--blade quick-view-trigger" data-product-id="uchigatana" data-samurai-callout="blade" aria-label="Inspect Uchigatana katana">
+            <span class="samurai-callout-dot" aria-hidden="true"></span>
+            <span class="samurai-callout-body">
+              <small>CARBON BLADE</small>
+              <strong>UCHIGATANA &bull; $945</strong>
+            </span>
+            <span class="samurai-callout-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+
+          <a href="#forged-battle" class="samurai-callout samurai-callout--armor" data-samurai-callout="armor">
+            <span class="samurai-callout-dot" aria-hidden="true"></span>
+            <span class="samurai-callout-body">
+              <small>ARMORY ARCHIVE</small>
+              <strong>FORGED CLAN ARMOR</strong>
+            </span>
+            <span class="samurai-callout-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: Hand Forged Japanese Swords -->
+    <section class="container swords-section" id="swords" aria-label="Hand Forged Japanese Swords">
+      <div class="swords-card">
+        <img src="assets/images/swordsman-sky.jpg" alt="Samurai swordsman holding katana overhead against cloudy sky" class="swords-bg-img" loading="lazy">
+        <div class="swords-bg-scrim"></div>
+
+        <!-- Forge Top Studio Bar -->
+        <div class="swords-topbar">
+          <div class="swords-eyebrow">
+            <span class="hero-seal" aria-hidden="true">S</span>
+            <span>TAMAHAGANE MASTER FORGE &bull; SEKI &amp; BIZEN</span>
+          </div>
+
+          <div class="swords-filter-bar" role="group" aria-label="Filter sword blades">
+            <button type="button" class="sword-filter-btn is-active" data-sword-filter="all">ALL BLADES (3)</button>
+            <button type="button" class="sword-filter-btn" data-sword-filter="iaido">IAIDO &amp; CAVALRY</button>
+            <button type="button" class="sword-filter-btn" data-sword-filter="imperial">IMPERIAL EDITION</button>
+          </div>
+        </div>
+
+        <div class="swords-grid">
+          <!-- Left Column: Forge Editorial & Interactive Metallurgy Dossier -->
+          <div class="swords-intro">
+            <h2 class="swords-heading">HAND FORGED JAPANESE SWORDS</h2>
+            <p class="swords-copy">
+              Each katana is forged in respect of Japanese swordsmithing lineage. Smelted from folded tamahagane or high-manganese steel, clay-tempered for an authentic hamon edge, and hand-balanced by master polishers.
+            </p>
+
+            <div class="swords-intro-badges">
+              <span>CLAY TEMPERED</span>
+              <span>FOLDED STEEL</span>
+              <span>CHARCOAL FORGED</span>
+            </div>
+
+            <!-- Interactive Metallurgy Dossier -->
+            <div class="swords-forge-dossier">
+              <div class="swords-craft-tabs" role="group" aria-label="Inspect swordsmithing discipline">
+                <button type="button" class="sword-craft-btn is-active" data-sword-craft="steel" aria-pressed="true">01 &bull; TATARA STEEL</button>
+                <button type="button" class="sword-craft-btn" data-sword-craft="hamon" aria-pressed="false">02 &bull; CLAY HAMON</button>
+                <button type="button" class="sword-craft-btn" data-sword-craft="tsuka" aria-pressed="false">03 &bull; TSUKA WRAP</button>
+              </div>
+              <div class="swords-craft-readout">
+                <strong id="swordCraftTitle">13-FOLD CHARCOAL TAMAHAGANE SMELT</strong>
+                <p id="swordCraftDesc">Coastal iron sand smelted over pine charcoal at 1,400&deg;C and folded up to 12,000 layers to disperse impurities and amplify shock resilience.</p>
+              </div>
+            </div>
+
+            <div class="swords-meta-tiles">
+              <div class="sword-meta-tile">
+                <small>EDGE HARDNESS</small>
+                <strong>60 HRC</strong>
+              </div>
+              <div class="sword-meta-tile">
+                <small>FOLD LAYERS</small>
+                <strong>8,192+</strong>
+              </div>
+              <div class="sword-meta-tile">
+                <small>QUENCH METHOD</small>
+                <strong>MT. WATER</strong>
+              </div>
+            </div>
+
+            <div class="swords-cta-wrap">
+              <button type="button" class="btn btn-cream" id="subscriptionsBtn">COLLECTOR SUBSCRIPTIONS &rarr;</button>
+              <a href="#forged-battle" class="swords-armor-link">VIEW ARMOR &amp; HELMETS &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Glassmorphic Obsidian Blade Vault (Uniform tachi-1.jpg) -->
+          <div class="swords-cards-column">
+            <div class="swords-top-pair">
+              <article class="glass-sword-card" data-sword-tier="iaido">
+                <div class="sword-img-wrap">
+                  <img src="assets/images/sword-tachi-real.jpg" alt="Full diagonal Tachi handcrafted Japanese sword with gold scabbard fittings" loading="lazy">
+                  <span class="sword-grade-tag">01 &bull; GRADE I</span>
+                  <span class="sword-spec-badge">103 CM</span>
+                </div>
+                <div class="glass-sword-body">
+                  <div class="sword-title-row">
+                    <div>
+                      <span class="sword-subcat">CAVALRY CURVE &bull; BRASS TSUBA</span>
+                      <h3>TACHI</h3>
+                    </div>
+                    <p class="sword-price">$918.00</p>
+                  </div>
+                  <p class="sword-desc">Clean Edo proportions with engraved gold-finish tsuba guard, folded carbon blade, and deep cavalry curvature built for ceremonial balance.</p>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-glass quick-view-trigger" data-product-id="tachi-gold">QUICK VIEW</button>
+                    <button type="button" class="btn btn-cream btn-sm add-cart-trigger" data-product-id="tachi-gold">ADD TO BAG</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="glass-sword-card" data-sword-tier="iaido">
+                <div class="sword-img-wrap">
+                  <img src="assets/images/sword-uchigatana-real.jpg" alt="Complete traditional Uchigatana katana on smoked cedar stand" loading="lazy">
+                  <span class="sword-grade-tag">02 &bull; GRADE II</span>
+                  <span class="sword-spec-badge">101 CM</span>
+                </div>
+                <div class="glass-sword-body">
+                  <div class="sword-title-row">
+                    <div>
+                      <span class="sword-subcat">IAIDO BALANCE &bull; RAY-SKIN GRIP</span>
+                      <h3>UCHIGATANA</h3>
+                    </div>
+                    <p class="sword-price">$945.00</p>
+                  </div>
+                  <p class="sword-desc">Folded high-carbon steel wrapped in diamond-braided Kyoto silk cord over genuine samegawa skin and sculpted bronze menuki fittings.</p>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-glass quick-view-trigger" data-product-id="uchigatana">QUICK VIEW</button>
+                    <button type="button" class="btn btn-cream btn-sm add-cart-trigger" data-product-id="uchigatana">ADD TO BAG</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Flagship Wide Card (Rebalanced Split Media + Metallurgy Table) -->
+            <article class="glass-sword-card glass-sword-wide" data-sword-tier="imperial">
+              <div class="sword-wide-grid">
+                <div class="sword-img-wrap sword-wide-media">
+                  <img src="assets/images/sword-odachi-real.jpg" alt="Imperial Odachi elongated Japanese sword gleaming on dark stone" class="sword-wide-img" loading="lazy">
+                  <span class="sword-grade-tag">03 &bull; IMPERIAL EDITION</span>
+                  <span class="sword-spec-badge">126 CM</span>
+                </div>
+
+                <div class="glass-sword-wide-body">
+                  <div class="sword-title-row">
+                    <div>
+                      <span class="sword-subcat">MASTER SMITH SERIES &bull; SEKI ARCHIVE</span>
+                      <h3>ODACHI IMPERIAL</h3>
+                    </div>
+                    <p class="sword-price">$1,180.00</p>
+                  </div>
+
+                  <p class="sword-desc">Extended ceremonial full-tang blade quenched in clay for a crisp wave hamon temper line and anchored with woven silk ito over authentic ray-skin grip.</p>
+
+                  <dl class="sword-specs">
+                    <div><dt>ORIGIN</dt><dd>SEKI, JAPAN</dd></div>
+                    <div><dt>PROCESS</dt><dd>CHARCOAL &amp; IRON SAND</dd></div>
+                    <div><dt>BLADE PROFILE</dt><dd>CURVED SINGLE-EDGED</dd></div>
+                    <div><dt>HARDNESS</dt><dd>60 HRC &bull; CLAY HAMON</dd></div>
+                  </dl>
+
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-glass quick-view-trigger" data-product-id="odachi-imperial">QUICK VIEW</button>
+                    <button type="button" class="btn btn-cream btn-sm add-cart-trigger" data-product-id="odachi-imperial">ADD TO BAG</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: Forged For Battle. Built For Greatness (Armory Blueprint Studio) -->
+    <section class="section container battle-section" id="forged-battle" aria-label="Forged For Battle Samurai Armory Anatomy">
+      <div class="battle-shell">
+        <div class="battle-topbar">
+          <div class="battle-topbar-left">
+            <span class="battle-seal-pill">SAMURAI ARMORY ANATOMY</span>
+            <span class="battle-lineage-tag">EDO WARLORD SUITE &bull; 18-GAUGE LACQUERED IRON</span>
+          </div>
+          <div class="battle-zone-tabs" role="group" aria-label="Filter armor anatomy zones">
+            <button type="button" class="battle-zone-btn is-active" data-armor-zone="all">ALL ZONES (8)</button>
+            <button type="button" class="battle-zone-btn" data-armor-zone="head">HEAD &amp; MASK (4)</button>
+            <button type="button" class="battle-zone-btn" data-armor-zone="body">CUIRASS &amp; BLADES (4)</button>
+          </div>
+        </div>
+
+        <div class="battle-card">
+          <div class="battle-info-panel">
+            <h2 class="battle-heading">FORGED FOR BATTLE.<br>BUILT FOR GREATNESS</h2>
+
+            <div class="armor-anatomy-grid">
+              <button type="button" class="armor-badge-btn is-active" data-armor-index="1" data-zone-group="head">
+                <span class="armor-num">01</span>
+                <span class="armor-meta-wrap">
+                  <span class="armor-label">MAEDATE CREST</span>
+                  <small>HELMET CREST</small>
+                </span>
+              </button>
+              <button type="button" class="armor-badge-btn" data-armor-index="2" data-zone-group="head">
+                <span class="armor-num">02</span>
+                <span class="armor-meta-wrap">
+                  <span class="armor-label">MENPO MASK</span>
+                  <small>FACE ARMOR</small>
+                </span>
+              </button>
+              <button type="button" class="armor-badge-btn" data-armor-index="3" data-zone-group="body">
+                <span class="armor-num">03</span>
+                <span class="armor-meta-wrap">
+                  <span class="armor-label">DO CUIRASS</span>
+                  <small>CHEST PLATE</small>
+                </span>
+              </button>
+              <button type="button" class="armor-badge-btn" data-armor-index="4" data-zone-group="body">
+                <span class="armor-num">04</span>
+                <span class="armor-meta-wrap">
+                  <span class="armor-label">KATANA TSUKA</span>
+                  <small>SWORD HILT</small>
+                </span>
+              </button>
+              <button type="button" class="armor-badge-btn" data-armor-index="5" data-zone-group="head">
+                <span class="armor-num">05</span>
+                <span class="armor-meta-wrap">
+                  <span class="armor-label">SUJI-BACHI BOWL</span>
+                  <small>HELMET DOME</small>
+                </span>
+              </button>
+              <button type="button" class="armor-badge-btn" data-armor-index="6" data-zone-group="head">
+                <span class="armor-num">06</span>
+                <span class="armor-meta-wrap">
+                  <span class="armor-label">SHIKORO GUARD</span>
+                  <small>NECK PLATES</small>
+                </span>
+              </button>
+              <button type="button" class="armor-badge-btn" data-armor-index="7" data-zone-group="body">
+                <span class="armor-num">07</span>
+                <span class="armor-meta-wrap">
+                  <span class="armor-label">SODE GUARDS</span>
+                  <small>SHOULDER ARMOR</small>
+                </span>
+              </button>
+              <button type="button" class="armor-badge-btn" data-armor-index="8" data-zone-group="body">
+                <span class="armor-num">08</span>
+                <span class="armor-meta-wrap">
+                  <span class="armor-label">KUSAZURI PLATES</span>
+                  <small>SKIRT TASSETS</small>
+                </span>
+              </button>
+            </div>
+
+            <!-- Expanded Interactive Armor Dossier Card -->
+            <div class="armor-dossier-card" id="armorDetailCard">
+              <div class="armor-dossier-top">
+                <span class="armor-dossier-step" id="armorDetailStep">PART 01 OF 08 &bull; CRANIAL ARMORY</span>
+                <div class="armor-stepper-btns">
+                  <button type="button" class="armor-step-btn" id="armorPrevBtn" aria-label="Previous armor component">&lsaquo;</button>
+                  <button type="button" class="armor-step-btn" id="armorNextBtn" aria-label="Next armor component">&rsaquo;</button>
+                </div>
+              </div>
+              <h3 class="armor-dossier-title" id="armorDetailTitle">01 / MAEDATE CREST</h3>
+              <p class="armor-dossier-text" id="armorDetailText">Hand-formed crimson lacquered crescent ornament mounted over solid iron plates.</p>
+              <div class="armor-dossier-specs">
+                <div><small>MATERIAL</small><strong id="armorDetailMat">LACQUERED IRON &amp; GOLD</strong></div>
+                <div><small>LINEAGE</small><strong id="armorDetailEra">NANBOKUCHO &ndash; EDO</strong></div>
+              </div>
+            </div>
+
+            <div class="armor-panel-cta">
+              <a href="#samurai-helmet" class="btn btn-cream btn-sm">INSPECT KABUTO HELMET &rarr;</a>
+              <button type="button" class="btn btn-glass btn-sm armor-quick-add" id="battleAddKabutoBtn">ADD KABUTO &bull; $524.95</button>
+            </div>
+          </div>
+
+          <!-- Coordinate-locked 1:1 Armor Anatomy Stage -->
+          <div class="armor-stage">
+            <img src="assets/images/armor-battle.jpg" alt="Black and crimson Japanese samurai armor with kabuto helmet and katana" class="battle-bg-img" loading="lazy">
+            <div class="armor-stage-scrim"></div>
+
+            <button type="button" class="armor-pin is-active" data-armor-index="1" data-zone-group="head" style="left: 71.5%; top: 14.5%;" aria-label="1 Maedate Crest">1</button>
+            <button type="button" class="armor-pin" data-armor-index="2" data-zone-group="head" style="left: 71%; top: 23.5%;" aria-label="2 Menpo Face Mask">2</button>
+            <button type="button" class="armor-pin" data-armor-index="3" data-zone-group="body" style="left: 73%; top: 47%;" aria-label="3 Do Cuirass">3</button>
+            <button type="button" class="armor-pin" data-armor-index="4" data-zone-group="body" style="left: 52%; top: 44%;" aria-label="4 Katana Tsuka">4</button>
+            <button type="button" class="armor-pin" data-armor-index="5" data-zone-group="head" style="left: 70%; top: 6%;" aria-label="5 Suji-Bachi Bowl">5</button>
+            <button type="button" class="armor-pin" data-armor-index="6" data-zone-group="head" style="left: 63.5%; top: 19.5%;" aria-label="6 Shikoro Neck Guard">6</button>
+            <button type="button" class="armor-pin" data-armor-index="7" data-zone-group="body" style="left: 56%; top: 32%;" aria-label="7 Sode Shoulder Guards">7</button>
+            <button type="button" class="armor-pin" data-armor-index="8" data-zone-group="body" style="left: 64%; top: 72%;" aria-label="8 Kusazuri Plates">8</button>
+
+            <div class="armor-stage-hud" id="armorStageHud">
+              <span class="armor-hud-dot" aria-hidden="true"></span>
+              <span id="armorStageHudText">PIN 01 &bull; MAEDATE CREST &mdash; CLICK ANY PIN 01&ndash;08</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 13: Featured Samurai Helmet PDP (Collector Edition Studio) -->
+    <section class="section container helmet-section" id="samurai-helmet" aria-label="Samurai Helmet Collector Edition">
+      <div class="helmet-studio-shell">
+        <div class="helmet-left">
+          <div class="rating-row">
+            <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="review-count">335 VERIFIED REVIEWS</span>
+            <span class="helmet-edition-tag" id="helmetEditionTag">EDITION: KABUTO HELMET</span>
+          </div>
+
+          <h2 class="helmet-title">SAMURAI HELMET</h2>
+
+          <div class="helmet-price-row">
+            <span class="price-current">$524.95</span>
+            <span class="price-old">$699.99</span>
+            <span class="save-badge">SAVE 25% &bull; COLLECTOR RELEASE</span>
+          </div>
+
+          <p class="helmet-desc">
+            Handcrafted by master kacchushi armor smiths at Iron Mountain Armory, our signature Kabuto replicates the classic multi-plate suji-bachi ridged helmet silhouette from the Nanbokucho to Muromachi eras.
+          </p>
+
+          <!-- Compact Architectural Trust Strip -->
+          <div class="helmet-trust-grid">
+            <div class="helmet-trust-pill">
+              <span class="helmet-check" aria-hidden="true">&#10003;</span>
+              <span>18-GAUGE COLD-ROLLED IRON</span>
+            </div>
+            <div class="helmet-trust-pill">
+              <span class="helmet-check" aria-hidden="true">&#10003;</span>
+              <span>SILK ODOSHI LACING</span>
+            </div>
+            <div class="helmet-trust-pill">
+              <span class="helmet-check" aria-hidden="true">&#10003;</span>
+              <span>PAULOWNIA DISPLAY CRATE</span>
+            </div>
+          </div>
+
+          <!-- Armor Accessory Edition Selector -->
+          <div class="armor-selector-block">
+            <div class="selector-head-row">
+              <p class="selector-heading">SELECT ARMOR EDITION &amp; PIECE</p>
+              <span class="selector-subhint">5 COLLECTOR PIECES</span>
+            </div>
+            <div class="kabuto-thumbs-grid" role="radiogroup" aria-label="Armor accessory edition">
+              <button type="button" class="kabuto-thumb-btn is-selected" data-variant="Kabuto Helmet" data-price="524.95">
+                <img src="assets/images/kabuto-1.jpg" alt="Kabuto Helmet" loading="lazy">
+                <strong>KABUTO</strong>
+                <small>$524.95</small>
+              </button>
+              <button type="button" class="kabuto-thumb-btn" data-variant="Kusazuri Tassets" data-price="289.00">
+                <img src="assets/images/kabuto-2.jpg" alt="Kusazuri Tassets" loading="lazy">
+                <strong>KUSAZURI</strong>
+                <small>$289.00</small>
+              </button>
+              <button type="button" class="kabuto-thumb-btn" data-variant="Menpo Mask" data-price="245.00">
+                <img src="assets/images/kabuto-3.jpg" alt="Menpo Mask" loading="lazy">
+                <strong>MENPO</strong>
+                <small>$245.00</small>
+              </button>
+              <button type="button" class="kabuto-thumb-btn" data-variant="Do Cuirass" data-price="640.00">
+                <img src="assets/images/kabuto-4.jpg" alt="Do Cuirass" loading="lazy">
+                <strong>DO ARMOR</strong>
+                <small>$640.00</small>
+              </button>
+              <button type="button" class="kabuto-thumb-btn" data-variant="Full Kabuto Crest" data-price="575.00">
+                <img src="assets/images/kabuto-5.jpg" alt="Full Kabuto Crest" loading="lazy">
+                <strong>CREST SET</strong>
+                <small>$575.00</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quantity Stepper & Direct Add To Bag Bar -->
+          <div class="helmet-purchase-bar">
+            <div class="helmet-qty-stepper" role="group" aria-label="Select quantity">
+              <button type="button" class="helmet-qty-btn" id="helmetQtyMinus" aria-label="Decrease quantity">&minus;</button>
+              <span class="helmet-qty-val" id="helmetQtyVal">1</span>
+              <button type="button" class="helmet-qty-btn" id="helmetQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn btn-dark helmet-add-main" id="helmetAddToBagBtn">
+              ADD TO BAG &bull; <span id="helmetBtnTotal">$524.95</span>
+            </button>
+          </div>
+
+          <!-- Verified Customer Review Card -->
+          <div class="review-box">
+            <img src="assets/images/helmet-review-thumb.jpg" alt="Customer photo of samurai katana and armor" loading="lazy">
+            <div class="review-meta">
+              <div class="review-author-line">
+                <strong>BASADSK</strong>
+                <span class="verified-dot" title="Verified buyer">&#10003;</span>
+                <span class="review-badge-label">VERIFIED COLLECTOR</span>
+              </div>
+              <div class="review-stars-row">
+                <span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <time datetime="2026-01-17">Jan 17, 2026</time>
+              </div>
+              <p>Expectations are met and the box that came with it was secure and arrived safely on my doorstep. The craftsmanship and detail are top-notch.</p>
+            </div>
+          </div>
+
+          <!-- Specification Accordions -->
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>MATERIAL &amp; LACQUER</span>
+                <span class="acc-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>Hand-hammered 18-gauge cold-rolled iron suji-bachi plates finished in traditional urushi-style crimson and matte black lacquer with silk odoshi lacing.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>DIMENSIONS &amp; STAND FIT</span>
+                <span class="acc-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>Adult wearable display sizing with padded cotton inner lining, detachable maedate crest, and custom-fitted wooden presentation stand.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>SHIPPING &amp; CARE</span>
+                <span class="acc-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>Ships worldwide inside a foam-lined paulownia storage crate. Wipe iron surfaces lightly with camellia oil twice yearly to preserve luster.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="helmet-right">
+          <div class="helmet-stage-top">
+            <span class="helmet-stage-pill">IRON MOUNTAIN ARMORY</span>
+            <span class="helmet-stage-stock">LIMITED BATCH &bull; IN STOCK</span>
+          </div>
+          <img src="assets/images/helmet-main.jpg" alt="Crimson and black handcrafted samurai kabuto helmet and armor" loading="lazy">
+          <div class="helmet-spotlight-badge">
+            <div class="helmet-spotlight-head">
+              <div>
+                <span class="spotlight-kicker">SELECTED COLLECTOR EDITION</span>
+                <strong id="helmetSpotlightTitle">KABUTO HELMET &mdash; $524.95</strong>
+              </div>
+              <a href="#forged-battle" class="helmet-anatomy-jump">ARMOR ANATOMY &uarr;</a>
+            </div>
+            <dl class="helmet-stage-specs">
+              <div><dt>CONSTRUCTION</dt><dd>SUJI-BACHI IRON</dd></div>
+              <div><dt>FINISH</dt><dd>CRIMSON URUSHI</dd></div>
+              <div><dt>PACKAGING</dt><dd>PAULOWNIA CRATE</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 14: Japanese Musical Instruments -->
+    <section class="section container instruments-section" id="instruments" aria-label="Traditional Japanese Musical Instruments">
+      <div class="instruments-header">
+        <div class="instruments-title-wrap">
+          <h2 class="instruments-heading">
+            <span class="instruments-line-top">
+              <span>SOUNDS OF</span>
+              <span class="vertical-tag">ACOUSTIC</span>
+            </span>
+            <span class="instruments-line-bottom">ANCIENT JAPAN</span>
+          </h2>
+          <p class="body-copy">
+            Hand-carved from seasoned paulownia, karin rosewood, and cured madake bamboo by master luthiers. Filter by acoustic family or tap <strong>LISTEN</strong> to preview traditional Japanese pentatonic resonance.
+          </p>
+        </div>
+
+        <div class="instruments-controls">
+          <div class="inst-filter-bar" role="group" aria-label="Filter instruments by family">
+            <button type="button" class="inst-filter-btn is-active" data-inst-filter="all">ALL</button>
+            <button type="button" class="inst-filter-btn" data-inst-filter="strings">STRINGS</button>
+            <button type="button" class="inst-filter-btn" data-inst-filter="winds">WINDS</button>
+            <button type="button" class="inst-filter-btn" data-inst-filter="percussion">PERCUSSION</button>
+          </div>
+          <div class="sound-status-pill" id="soundStatusPill" aria-live="polite">
+            <span class="sound-dot" aria-hidden="true"></span>
+            <span id="soundStatusText">TAP LISTEN TO AUDITION ACOUSTIC RESONANCE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Acoustic Showcase -->
+      <div class="cards-grid-3 instruments-grid">
+        <article class="instrument-card" data-inst-family="strings" data-product-id="shamisen">
+          <div class="instrument-media">
+            <img src="assets/images/inst-shamisen.jpg" alt="Tsugaru Shamisen three-string Japanese lute with ivory bachi plectrum" loading="lazy">
+            <span class="pill-badge">STRINGS &bull; HANDMADE</span>
+          </div>
+          <div class="instrument-body">
+            <div class="instrument-meta-row">
+              <h3>TSUGARU SHAMISEN</h3>
+              <span class="instrument-kanji">LUTE</span>
+            </div>
+            <p class="instrument-specs">KARIN ROSEWOOD &bull; SILK STRINGS &bull; AOMORI</p>
+            <p class="product-desc">Percussive three-stringed lute crafted with a crisp resonated dou body and sculpted bachi plectrum for sharp melodic attack.</p>
+            <p class="product-price">$685.00</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm listen-btn" data-sound="shamisen">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>LISTEN</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm quick-view-trigger" data-product-id="shamisen">VIEW</button>
+              <button type="button" class="btn btn-dark btn-sm add-cart-trigger" data-product-id="shamisen">ADD TO CART</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="instrument-card" data-inst-family="strings" data-product-id="koto">
+          <div class="instrument-media">
+            <img src="assets/images/inst-koto.jpg" alt="Traditional 13-string Japanese Koto harp in paulownia wood" loading="lazy">
+            <span class="pill-badge">STRINGS &bull; MASTERWORK</span>
+          </div>
+          <div class="instrument-body">
+            <div class="instrument-meta-row">
+              <h3>13-STRING KOTO</h3>
+              <span class="instrument-kanji">ZITHER</span>
+            </div>
+            <p class="instrument-specs">AGED PAULOWNIA &bull; MOVABLE JI BRIDGES &bull; FUKUYAMA</p>
+            <p class="product-desc">Imperial court zither hollowed from seasoned kiri timber, yielding shimmering overtones across thirteen silk-spun strings.</p>
+            <p class="product-price">$1,240.00</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm listen-btn" data-sound="koto">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>LISTEN</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm quick-view-trigger" data-product-id="koto">VIEW</button>
+              <button type="button" class="btn btn-dark btn-sm add-cart-trigger" data-product-id="koto">ADD TO CART</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="instrument-card" data-inst-family="winds" data-product-id="shakuhachi">
+          <div class="instrument-media">
+            <img src="assets/images/inst-shakuhachi.jpg" alt="Madake bamboo Shakuhachi flute on dark slate stone" loading="lazy">
+            <span class="pill-badge">WINDS &bull; BAMBOO CRAFT</span>
+          </div>
+          <div class="instrument-body">
+            <div class="instrument-meta-row">
+              <h3>MADAKE SHAKUHACHI</h3>
+              <span class="instrument-kanji">FLUTE</span>
+            </div>
+            <p class="instrument-specs">1.8 SHAKU &bull; URUSHI LACQUERED BORE &bull; KYOTO</p>
+            <p class="product-desc">End-blown root bamboo flute tuned in D pentatonic with hand-carved utaguchi blowing edge for meditative breath timbre.</p>
+            <p class="product-price">$340.00</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm listen-btn" data-sound="shakuhachi">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>LISTEN</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm quick-view-trigger" data-product-id="shakuhachi">VIEW</button>
+              <button type="button" class="btn btn-dark btn-sm add-cart-trigger" data-product-id="shakuhachi">ADD TO CART</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Wide Percussion Spotlight Card -->
+      <article class="taiko-spotlight" data-inst-family="percussion" data-product-id="nagado-daiko">
+        <div class="taiko-media">
+          <img src="assets/images/inst-taiko.jpg" alt="Handcrafted Nagado-daiko keyaki wood Taiko drum with hinoki bachi sticks" loading="lazy">
+        </div>
+        <div class="taiko-content">
+          <span class="pill-outline-light">PERCUSSION &bull; CONCERT SERIES</span>
+          <div class="taiko-heading-row">
+            <h3>NAGADO-DAIKO DRUM</h3>
+            <span class="instrument-kanji">DRUM</span>
+          </div>
+          <p class="taiko-desc">
+            Carved from a single kiln-aged keyaki zelkova log, studded with hand-hammered brass byo tacks over a taut cowhide head, and supplied with solid hinoki cypress bachi drumsticks.
+          </p>
+          <dl class="taiko-specs">
+            <div><dt>SHELL:</dt><dd>CARVED KEYAKI ZELKOVA</dd></div>
+            <div><dt>HEAD:</dt><dd>STRETCHED RAWHIDE &bull; 45CM</dd></div>
+            <div><dt>ORIGIN:</dt><dd>HAKUSAN, ISHIKAWA</dd></div>
+          </dl>
+          <div class="taiko-actions">
+            <span class="taiko-price">$890.00</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-cream btn-sm listen-btn" data-sound="taiko">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>STRIKE TAIKO</span>
+              </button>
+              <button type="button" class="btn btn-glass btn-sm quick-view-trigger" data-product-id="nagado-daiko">QUICK VIEW</button>
+              <button type="button" class="btn btn-glass btn-sm add-cart-trigger" data-product-id="nagado-daiko">ADD TO BAG</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 15: Pre-Footer Kyoto Heritage Visual Banner -->
+    <section class="section container pre-footer-section" id="kyoto-banner" aria-label="Kyoto Craft Heritage">
+      <div class="pre-footer-card">
+        <img src="assets/images/pre-footer-kyoto.jpg" alt="Twilight Kyoto wooden machiya street illuminated by warm amber paper lanterns" class="pre-footer-img" loading="lazy">
+        <div class="pre-footer-scrim"></div>
+        <div class="pre-footer-content">
+          <div class="pre-footer-eyebrow">
+            <span class="hero-seal" aria-hidden="true">S</span>
+            <span>KYOTO CRAFT SANCTUARY &bull; NAKAGYO WARD</span>
+          </div>
+          <h2 class="pre-footer-heading">WHERE EVERY PIECE CARRIES A CENTURY OF SOUL.</h2>
+          <p class="pre-footer-copy">
+            From kiln-fired tea vessels and indigo shibori silks to hand-forged blades and wagakki drums, step inside our Kyoto workshop network.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-cream" id="bannerVisitBtn">BOOK KYOTO VISIT</button>
+            <a href="#bestsellers" class="btn btn-hero-outline">EXPLORE COLLECTION &uarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 15: Brand Manifesto & Kyoto Atelier Footer -->
+  <footer class="container site-footer-wrap">
+    <div class="site-footer">
+      <div class="footer-top-grid">
+        <div class="footer-top">
+          <span class="footer-kicker">KYOTO ATELIER &bull; FOUNDED FOR COLLECTORS</span>
+          <h2 class="footer-headline">
+            FOR THE<br>
+            <span class="footer-headline-accent">TRADITION</span> IN<br>
+            ALL OF US.
+          </h2>
+          <p class="footer-subcopy">
+            OUR PIECES ARE EXPERTLY HANDCRAFTED BY MASTER WORKSHOPS WHERE CENTURIES OF KILN, FORGE, AND LOOM DISCIPLINE LIVE ON.
+          </p>
+
+          <div class="footer-pillars-wrap">
+            <div class="footer-dots" role="tablist" aria-label="Heritage craftsmanship guilds">
+              <button type="button" class="footer-dot is-active" data-pillar="0" aria-label="Kyoto Ceramic Kilns">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3h8l-1 4a5 5 0 0 1 2 4v6a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4v-6a5 5 0 0 1 2-4L8 3z"/></svg>
+                <span>KILNS</span>
+              </button>
+              <button type="button" class="footer-dot" data-pillar="1" aria-label="Seki &amp; Bizen Forges">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 3.5L20.5 9.5L9 21H3v-6L14.5 3.5z"/><path d="M12 6l6 6"/></svg>
+                <span>FORGES</span>
+              </button>
+              <button type="button" class="footer-dot" data-pillar="2" aria-label="Nishijin Looms">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 3v18M16 3v18"/></svg>
+                <span>LOOMS</span>
+              </button>
+              <button type="button" class="footer-dot" data-pillar="3" aria-label="Wagakki Luthiers">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <span>SOUND</span>
+              </button>
+            </div>
+            <p class="footer-pillar-caption" id="footerPillarCaption">Kyoto Ceramic Kilns &mdash; centuries-old stoneware &amp; tea ware craftsmanship.</p>
+          </div>
+        </div>
+
+        <div class="footer-newsletter-card">
+          <div class="newsletter-eyebrow">
+            <span>ATELIER DISPATCH</span>
+            <span class="hanko-badge" title="Shadow Studio Seal">EST. 2025</span>
+          </div>
+          <h3>JOIN THE PRIVATE CRAFT LIST</h3>
+          <p>Receive early access to numbered forged blades, seasonal Kyoto silk releases, and acoustic workshop releases.</p>
+          <ul class="newsletter-perks">
+            <li>Early collector allocation for limited Seki forges</li>
+            <li>Private virtual studio previews &amp; care notes</li>
+          </ul>
+          <form class="newsletter-form" id="newsletterForm">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input type="email" id="newsletterEmail" required placeholder="Enter your email address..." autocomplete="email">
+            <button type="submit" class="btn btn-amber btn-sm">JOIN ATELIER &rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-middle">
+        <div class="footer-workshop-card">
+          <img src="assets/images/sakura-branch.png" alt="" class="footer-workshop-sakura" aria-hidden="true" loading="lazy">
+          <div class="footer-workshop-body">
+            <span class="workshop-badge">KYOTO FLAGSHIP SALON</span>
+            <h3>NAKAGYO WARD GALLERY</h3>
+            <p class="workshop-address">Nakagyo-ku, Kyoto 604-8006 &bull; Tue&ndash;Sun &bull; 10:00&ndash;19:00 JST</p>
+            <a href="mailto:atelier@shadow-craft.jp" class="workshop-mail">atelier@shadow-craft.jp</a>
+            <div class="workshop-actions">
+              <button type="button" class="btn btn-cream btn-sm" id="footerVisitBtn">BOOK PRIVATE VIEWING</button>
+              <a href="#bestsellers" class="workshop-browse-link">BEST SELLERS &uarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h3>COLLECTIONS</h3>
+            <ul>
+              <li><a href="#about">Our Workshops</a></li>
+              <li><a href="#categories">Shop by Category</a></li>
+              <li><a href="#bestsellers">Tea &amp; Livingware</a></li>
+              <li><a href="#koinobori">Koinobori Streamers</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>ATELIER &amp; ARMORY</h3>
+            <ul>
+              <li><a href="#kimono-accessories">Kimono Accessories</a></li>
+              <li><a href="#kimono-dresses">Kimono Couture</a></li>
+              <li><a href="#swords">Forged Blades</a></li>
+              <li><a href="#forged-battle">Armor &amp; Kabuto</a></li>
+              <li><a href="#instruments">Japanese Instruments</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>CLIENT SERVICES</h3>
+            <ul>
+              <li><a href="#footer-info" class="info-modal-link" data-topic="shipping">Delivery, Shipping &amp; Returns</a></li>
+              <li><a href="#footer-info" class="info-modal-link" data-topic="track">Track my order</a></li>
+              <li><a href="#footer-info" class="info-modal-link" data-topic="returns">Make a return</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>LEGAL &amp; TRUST</h3>
+            <ul>
+              <li><a href="#footer-info" class="info-modal-link" data-topic="privacy">Privacy Policy</a></li>
+              <li><a href="#footer-info" class="info-modal-link" data-topic="terms">Terms &amp; Conditions</a></li>
+              <li><a href="#footer-info" class="info-modal-link" data-topic="cookies">Cookie Notice</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <div class="footer-craft-seal">
+          <span class="seal-stamp" aria-hidden="true">S</span>
+          <span>CURATED IN KYOTO &bull; INSURED WORLDWIDE DELIVERY</span>
+        </div>
+        <div class="footer-meta-right">
+          <div class="payment-pills" aria-label="Accepted payment methods">
+            <span>VISA</span>
+            <span>MC</span>
+            <span>AMEX</span>
+            <span>APPLE PAY</span>
+          </div>
+          <a href="#top" class="back-top-btn" aria-label="Back to top">BACK TO TOP &uarr;</a>
+        </div>
+      </div>
+
+      <div class="footer-wordmark-row">
+        <div class="footer-wordmark">SHADOW</div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SHADOW KYOTO ATELIER. All Rights Reserved.</p>
+        <p class="footer-jp-note">CRAFTED WITH HERITAGE &mdash; TRADITION IN MOTION</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Shopping Bag Slide-Over Drawer -->
+  <aside class="drawer-backdrop" id="bagDrawerBackdrop" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
+      <div class="drawer-header">
+        <h2 id="bagDrawerTitle">YOUR BAG (<span id="bagDrawerCount">0</span>)</h2>
+        <button type="button" class="icon-close-btn" id="closeBagBtn" aria-label="Close bag">&times;</button>
+      </div>
+      <div class="drawer-body" id="bagItemsList"></div>
+      <div class="drawer-footer">
+        <div class="bag-subtotal-row">
+          <span>SUBTOTAL</span>
+          <strong id="bagSubtotal">$0.00</strong>
+        </div>
+        <p class="bag-promo-note">Free worldwide shipping unlocked in November.</p>
+        <button type="button" class="btn btn-dark btn-full" id="checkoutBtn">PROCEED TO CHECKOUT</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Quick View / Generic Info Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="icon-close-btn modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="modal-backdrop" id="searchBackdrop" hidden>
+    <div class="modal-card search-card" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <button type="button" class="icon-close-btn modal-close" id="closeSearchBtn" aria-label="Close search">&times;</button>
+      <h2 class="search-heading" id="searchTitle">SEARCH SHADOW</h2>
+      <input type="search" id="searchInput" class="search-input" placeholder="Search kimono, koinobori, katana, kabuto, tea..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
