@@ -2361,7 +2361,8 @@ section[id] {
   background: rgba(255, 255, 255, 0.56);
 }
 
-.dress-filter-btn {
+.dress-filter-btn,
+.mens-filter-btn {
   border: none;
   background: transparent;
   padding: 7px 14px;
@@ -2375,7 +2376,9 @@ section[id] {
 }
 
 .dress-filter-btn.is-active,
-.dress-filter-btn:hover {
+.dress-filter-btn:hover,
+.mens-filter-btn.is-active,
+.mens-filter-btn:hover {
   background: var(--ink-dark);
   color: var(--bg-cream);
 }
@@ -3779,6 +3782,98 @@ section[id] {
   100% { transform: scale(1.55); opacity: 0; }
 }
 
+/* Interactive Floating Armor Pin Popover Card */
+.armor-pin-popover {
+  position: absolute;
+  z-index: 9;
+  width: min(260px, 68%);
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 168, 88, 0.55);
+  border-left: 3px solid var(--accent-amber);
+  background: rgba(14, 5, 6, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52);
+  color: var(--bg-cream);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(18px, -50%) scale(0.96);
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms ease;
+}
+
+.armor-pin-popover.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(18px, -50%) scale(1);
+}
+
+.armor-pin-popover[data-align="left"] {
+  transform: translate(calc(-100% - 18px), -50%) scale(0.96);
+}
+
+.armor-pin-popover.is-visible[data-align="left"] {
+  transform: translate(calc(-100% - 18px), -50%) scale(1);
+}
+
+.armor-pin-popover[data-valign="down"] {
+  transform: translate(calc(-100% - 18px), -14%) scale(0.96);
+}
+
+.armor-pin-popover.is-visible[data-valign="down"] {
+  transform: translate(calc(-100% - 18px), -14%) scale(1);
+}
+
+.armor-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.armor-pop-badge {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-amber);
+}
+
+.armor-pop-mat {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(242, 239, 233, 0.66);
+}
+
+.armor-pop-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--bg-cream);
+}
+
+.armor-pop-desc {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  line-height: 1.44;
+  color: rgba(242, 239, 233, 0.85);
+}
+
+.armor-pop-link {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .armor-stage-hud {
   position: absolute;
   left: 16px;
@@ -4202,7 +4297,13 @@ section[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
+  transition: opacity 220ms ease;
+}
+
+.helmet-right img.is-switching {
+  opacity: 0.25;
 }
 
 .helmet-stage-top {
@@ -4659,17 +4760,307 @@ section[id] {
 }
 
 /* ==========================================================================
-   Section 15: Pre-Footer Kyoto Heritage Visual Banner
+   Section 14B: Traditional Japanese Archery Bow Used in Kyudo
+   ========================================================================== */
+.kyudo-geometry-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(36, 36, 36, 0.16);
+  background: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dark);
+}
+
+.kyudo-studio-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(36, 36, 36, 0.14);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(232, 226, 214, 0.72) 100%);
+  box-shadow: 0 24px 52px rgba(24, 20, 14, 0.08);
+  align-items: stretch;
+}
+
+.kyudo-stage-panel {
+  position: relative;
+  background: #120E0B;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kyudo-stage-media {
+  position: relative;
+  flex: 1;
+  min-height: 540px;
+  overflow: hidden;
+  background: #120E0B;
+}
+
+.kyudo-stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: opacity 180ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kyudo-stage-media img.is-switching {
+  opacity: 0.35;
+}
+
+.kyudo-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.kyudo-pins-layer.is-macro-view {
+  opacity: 0;
+}
+
+.kyudo-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-cream);
+  background: rgba(18, 14, 10, 0.88);
+  color: var(--bg-cream);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.kyudo-pins-layer.is-macro-view .kyudo-pin {
+  pointer-events: none;
+}
+
+.kyudo-pin.is-active,
+.kyudo-pin:hover {
+  background: var(--accent-amber);
+  color: var(--ink-dark);
+  border-color: var(--ink-dark);
+  transform: translate(-50%, -50%) scale(1.14);
+}
+
+.kyudo-stage-hud {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  background: rgba(18, 14, 10, 0.95);
+  border-top: 1px solid rgba(255, 168, 88, 0.22);
+  color: var(--bg-cream);
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+
+.kyudo-hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  flex-shrink: 0;
+}
+
+.kyudo-panel {
+  padding: clamp(22px, 2.8vw, 36px);
+  display: flex;
+  flex-direction: column;
+}
+
+.kyudo-lineage-tag {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(36, 36, 36, 0.08);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dark);
+}
+
+.kyudo-title-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.kyudo-heading {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 400;
+  line-height: 0.92;
+}
+
+.kyudo-price-wrap {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.kyudo-price {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 0.96;
+  color: var(--ink-dark);
+}
+
+.kyudo-price-wrap small {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.kyudo-desc {
+  margin: 0 0 16px;
+  font-size: 0.84rem;
+  line-height: 1.54;
+  color: var(--ink-muted);
+}
+
+.kyudo-view-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.kyudo-view-btn {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px solid rgba(36, 36, 36, 0.14);
+  border-radius: 10px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.kyudo-view-btn img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.kyudo-view-btn strong {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.kyudo-view-btn small {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.kyudo-view-btn:hover {
+  border-color: var(--ink-dark);
+  transform: translateY(-2px);
+}
+
+.kyudo-view-btn.is-active {
+  border-color: var(--ink-dark);
+  background: var(--ink-dark);
+  color: var(--bg-cream);
+  transform: translateY(-2px);
+}
+
+.kyudo-view-btn.is-active small {
+  color: var(--accent-amber);
+}
+
+.kyudo-customizers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  padding: 14px 0;
+  margin-bottom: 16px;
+  border-top: 1px solid rgba(36, 36, 36, 0.12);
+  border-bottom: 1px solid rgba(36, 36, 36, 0.12);
+}
+
+.kyudo-spec-grid {
+  margin: 0 0 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.kyudo-spec-tile {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid rgba(36, 36, 36, 0.1);
+}
+
+.kyudo-spec-tile dt {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.kyudo-spec-tile dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-dark);
+}
+
+.kyudo-cta-bar {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kyudo-cta-bar #kyudoAddBagBtn {
+  flex: 1;
+}
+
+/* ==========================================================================
+   Section 15: Pre-Footer Kyoto Craft Sanctuary
    ========================================================================== */
 .pre-footer-card {
   position: relative;
-  border-radius: 12px;
+  border-radius: 22px;
   overflow: hidden;
-  min-height: clamp(360px, 36vw, 540px);
+  min-height: clamp(460px, 42vw, 600px);
   display: flex;
   align-items: center;
   color: var(--bg-cream);
-  background: #1B1814;
+  background: #14100C;
+  border: 1px solid rgba(255, 168, 88, 0.22);
+  box-shadow: 0 28px 64px rgba(18, 14, 10, 0.16);
 }
 
 .pre-footer-img {
@@ -4678,49 +5069,333 @@ section[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 45%;
+  transform: scale(1.08);
+  transform-origin: center;
+  will-change: transform;
   z-index: 0;
 }
 
 .pre-footer-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(16, 13, 10, 0.84) 0%, rgba(16, 13, 10, 0.56) 52%, rgba(16, 13, 10, 0.25) 100%);
+  background:
+    linear-gradient(102deg, rgba(14, 11, 8, 0.92) 0%, rgba(14, 11, 8, 0.66) 44%, rgba(14, 11, 8, 0.42) 60%, rgba(14, 11, 8, 0.82) 100%),
+    linear-gradient(180deg, rgba(14, 11, 8, 0.30) 0%, transparent 32%, rgba(14, 11, 8, 0.62) 100%);
   z-index: 1;
+}
+
+.kyoto-sanctuary-frame {
+  position: absolute;
+  inset: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(242, 239, 233, 0.12);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.kyoto-sanctuary-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.92fr);
+  gap: clamp(22px, 3vw, 44px);
+  align-items: end;
+  padding: clamp(28px, 4vw, 54px);
 }
 
 .pre-footer-content {
   position: relative;
-  z-index: 2;
-  padding: clamp(26px, 4vw, 56px);
-  max-width: 720px;
+  max-width: 680px;
+}
+
+.kyoto-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 16px;
 }
 
 .pre-footer-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   letter-spacing: 0.08em;
   color: var(--accent-orange);
 }
 
-.pre-footer-heading {
-  margin: 0 0 12px;
+.kyoto-open-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 168, 88, 0.14);
+  border: 1px solid rgba(255, 168, 88, 0.34);
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.6vw, 4.3rem);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--bg-cream);
+}
+
+.kyoto-lantern-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  box-shadow: 0 0 10px rgba(255, 168, 88, 0.88);
+  animation: kyotoPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes kyotoPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.pre-footer-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.9vw, 4.7rem);
   font-weight: 400;
-  line-height: 0.92;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+}
+
+.pre-footer-accent {
+  color: var(--accent-amber);
 }
 
 .pre-footer-copy {
   margin: 0 0 22px;
-  max-width: 520px;
+  max-width: 530px;
   font-size: 0.88rem;
-  line-height: 1.5;
-  color: rgba(242, 239, 233, 0.9);
+  line-height: 1.54;
+  color: rgba(242, 239, 233, 0.88);
+}
+
+.kyoto-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(242, 239, 233, 0.16);
+  border-bottom: 1px solid rgba(242, 239, 233, 0.16);
+}
+
+.kyoto-metric strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--bg-cream);
+  line-height: 1.05;
+}
+
+.kyoto-metric span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: rgba(242, 239, 233, 0.72);
+}
+
+.kyoto-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kyoto-guild-dock {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 168, 88, 0.24);
+  background: rgba(17, 13, 10, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: clamp(18px, 2.2vw, 24px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kyoto-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kyoto-dock-kicker {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-amber);
+}
+
+.kyoto-dock-index {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  color: rgba(242, 239, 233, 0.68);
+}
+
+.kyoto-guild-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kyoto-guild-btn {
+  padding: 7px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(242, 239, 233, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(242, 239, 233, 0.84);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.kyoto-guild-btn.is-active,
+.kyoto-guild-btn:hover {
+  background: var(--accent-amber);
+  border-color: var(--accent-amber);
+  color: var(--ink-dark);
+}
+
+.kyoto-guild-stage {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 239, 233, 0.1);
+}
+
+.kyoto-guild-thumb {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #221C16;
+}
+
+.kyoto-guild-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  transition: opacity 200ms ease, transform 400ms var(--transition-fast);
+}
+
+.kyoto-guild-stage.is-switching .kyoto-guild-thumb img,
+.kyoto-guild-stage.is-switching .kyoto-guild-info {
+  opacity: 0.42;
+}
+
+.kyoto-guild-info {
+  transition: opacity 200ms ease;
+}
+
+.kyoto-thumb-badge {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(14, 11, 8, 0.84);
+  color: var(--accent-amber);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-align: center;
+}
+
+.kyoto-guild-discipline {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  color: var(--accent-amber);
+}
+
+.kyoto-guild-info h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 0.94;
+  color: var(--bg-cream);
+}
+
+.kyoto-guild-info p {
+  margin: 0 0 10px;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: rgba(242, 239, 233, 0.82);
+}
+
+.kyoto-guild-spec-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(242, 239, 233, 0.12);
+}
+
+.kyoto-spec-pill {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
+  color: rgba(242, 239, 233, 0.78);
+}
+
+.kyoto-guild-link {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.07em;
+  color: var(--accent-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kyoto-dock-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: rgba(242, 239, 233, 0.58);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kyoto-lantern-dot {
+    animation: none;
+  }
 }
 
 /* ==========================================================================
@@ -5533,6 +6208,7 @@ section[id] {
   .swords-grid,
   .battle-card,
   .helmet-studio-shell,
+  .kyudo-studio-shell,
   .samurai-spirit-panel,
   .taiko-spotlight,
   .couture-header-bar,
@@ -5541,9 +6217,14 @@ section[id] {
   .kimono-atelier-header,
   .kimono-top-row,
   .turnaround-wide-card,
+  .kyoto-sanctuary-grid,
   .footer-top-grid,
   .footer-middle {
     grid-template-columns: 1fr;
+  }
+
+  .kyoto-sanctuary-grid {
+    align-items: start;
   }
 
   .couture-controls-dock {
@@ -5557,6 +6238,10 @@ section[id] {
 
   .helmet-right {
     min-height: 460px;
+  }
+
+  .kyudo-stage-media {
+    min-height: 440px;
   }
 
   .samurai-spirit-text {
@@ -5624,13 +6309,54 @@ section[id] {
     width: 100%;
   }
 
+  .kyoto-sanctuary-frame {
+    inset: 8px;
+  }
+
+  .kyoto-sanctuary-grid {
+    padding: 22px 18px;
+    gap: 20px;
+  }
+
+  .kyoto-metrics-row {
+    gap: 10px;
+  }
+
+  .armor-pin-popover {
+    width: calc(100% - 24px);
+    left: 12px !important;
+    top: auto !important;
+    bottom: 54px !important;
+    transform: none !important;
+  }
+
+  .armor-pin-popover.is-visible {
+    transform: none !important;
+  }
+
+  .armor-stage-hud {
+    max-width: calc(100% - 24px);
+    left: 12px;
+    bottom: 12px;
+    font-size: 0.74rem;
+  }
+
   .battle-topbar {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .helmet-purchase-bar {
+  .helmet-purchase-bar,
+  .kyudo-spec-grid {
     grid-template-columns: 1fr;
+  }
+
+  .kyudo-view-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kyudo-cta-bar {
+    flex-direction: column;
   }
 
   .helmet-qty-stepper {
@@ -5749,8 +6475,18 @@ section[id] {
 
   .armor-anatomy-grid,
   .turnaround-caption-bar,
-  .craft-stats-row {
+  .craft-stats-row,
+  .kyoto-metrics-row,
+  .kyoto-guild-stage {
     grid-template-columns: 1fr;
+  }
+
+  .kyoto-guild-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kyoto-guild-thumb {
+    aspect-ratio: 16 / 10;
   }
 
   .hero-bottom-bar {

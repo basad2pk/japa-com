@@ -147,7 +147,7 @@
       title: 'SAMURAI HELMET (KABUTO)',
       category: 'Samurai Armor',
       price: 524.95,
-      image: 'assets/images/helmet-main.jpg',
+      image: 'assets/images/collector-kabuto.jpg',
       description: 'Handcrafted suji-bachi ridged bowl samurai kabuto helmet forged at Iron Mountain Armory, complete with custom wooden presentation box.'
     },
     'shamisen': {
@@ -205,6 +205,38 @@
       price: 185.00,
       image: 'assets/images/kimono-yukata.jpg',
       description: 'Hand-tied Arimatsu indigo shibori cotton yukata dress paired with a textured mustard-gold woven hanhaba obi sash.'
+    },
+    'mens-montsuki': {
+      id: 'mens-montsuki',
+      title: 'BLACK MONTSUKI & HAKAMA SET',
+      category: "Men's Kimono",
+      price: 540.00,
+      image: 'assets/images/mens-montsuki.jpg',
+      description: 'Ceremonial jet-black habutae silk montsuki haori jacket with clan crests paired with silver-striped Sendhira pleated hakama trousers.'
+    },
+    'mens-burgundy-haori': {
+      id: 'mens-burgundy-haori',
+      title: 'BURGUNDY KENDO HAORI SET',
+      category: "Men's Kimono",
+      price: 410.00,
+      image: 'assets/images/mens-burgundy-haori.jpg',
+      description: 'Textured oxblood burgundy cotton haori layered over a charcoal kimono collar, woven silk braided clasp, and crisp pleated hakama trousers.'
+    },
+    'mens-olive-kimono': {
+      id: 'mens-olive-kimono',
+      title: 'RONIN OLIVE KIMONO SET',
+      category: "Men's Kimono",
+      price: 365.00,
+      image: 'assets/images/mens-olive-kimono.jpg',
+      description: 'Heavyweight 420 gsm moss-olive brushed cotton kimono fastened with an indigo honeycomb kaku-obi sash and hakama drape.'
+    },
+    'kyudo-yumi': {
+      id: 'kyudo-yumi',
+      title: 'SMOKED BAMBOO KYUDO YUMI',
+      category: 'Kyudo Archery',
+      price: 740.00,
+      image: 'assets/images/kyudo-yumi-main.jpg',
+      description: 'Authentic 221 cm asymmetric split madake bamboo Japanese Yumi bow with deerskin nigiri grip, rattan bindings, hempen tsuru string, and two feather-fletched bamboo Ya arrows.'
     }
   };
 
@@ -358,7 +390,8 @@
   let koinoboriPrice = 45.90;
   let selectedHelmetVariant = {
     variant: 'Kabuto Helmet',
-    price: 524.95
+    price: 524.95,
+    image: 'assets/images/collector-kabuto.jpg'
   };
 
   /* ------------------------------------------------------------------------
@@ -472,11 +505,12 @@
     if (bagBackdrop) bagBackdrop.hidden = true;
   }
 
-  function addToBag(productId, qty = 1, variantOverride = null, priceOverride = null) {
+  function addToBag(productId, qty = 1, variantOverride = null, priceOverride = null, imageOverride = null) {
     const product = PRODUCTS[productId];
     if (!product) return;
     const price = priceOverride !== null ? Number(priceOverride) : product.price;
     const keyVariant = variantOverride || '';
+    const itemImage = imageOverride || product.image;
     const existing = bag.find((i) => i.id === productId && (i.variant || '') === keyVariant);
 
     if (existing) {
@@ -487,7 +521,7 @@
         title: product.title,
         variant: keyVariant,
         price,
-        image: product.image,
+        image: itemImage,
         qty
       });
     }
@@ -978,8 +1012,9 @@
   });
 
   /* ------------------------------------------------------------------------
-     Samurai Armor Interactive Breakdown (Section 12)
+     Samurai Armor Interactive Breakdown (Section 12 + Pin Hover Card)
      ------------------------------------------------------------------------ */
+  const armorStage = $('#armorStage');
   const armorButtons = $$('.armor-badge-btn');
   const armorPins = $$('.armor-pin');
   const armorZoneBtns = $$('.battle-zone-btn');
@@ -989,9 +1024,39 @@
   const armorDetailMat = $('#armorDetailMat');
   const armorDetailEra = $('#armorDetailEra');
   const armorStageHudText = $('#armorStageHudText');
+  const armorPinCard = $('#armorPinCard');
+  const armorPopStep = $('#armorPopStep');
+  const armorPopMat = $('#armorPopMat');
+  const armorPopTitle = $('#armorPopTitle');
+  const armorPopDesc = $('#armorPopDesc');
   let activeArmorIndex = 1;
 
-  function activateArmorPart(index) {
+  function positionPinPopover(pinEl) {
+    if (!armorPinCard || !pinEl) return;
+    const px = parseFloat(pinEl.style.left) || 50;
+    const py = parseFloat(pinEl.style.top) || 50;
+    const clampedTop = Math.max(14, Math.min(78, py));
+    armorPinCard.style.left = `${px}%`;
+    armorPinCard.style.top = `${clampedTop}%`;
+    armorPinCard.dataset.align = px > 54 ? 'left' : 'right';
+    armorPinCard.dataset.valign = py < 18 ? 'down' : 'center';
+  }
+
+  function showArmorPopover(index) {
+    const pinEl = armorPins.find((p) => Number(p.dataset.armorIndex) === index);
+    if (!armorPinCard || !pinEl) return;
+    positionPinPopover(pinEl);
+    armorPinCard.classList.add('is-visible');
+    armorPinCard.setAttribute('aria-hidden', 'false');
+  }
+
+  function hideArmorPopover() {
+    if (!armorPinCard) return;
+    armorPinCard.classList.remove('is-visible');
+    armorPinCard.setAttribute('aria-hidden', 'true');
+  }
+
+  function activateArmorPart(index, revealPopover = false) {
     const part = ARMOR_PARTS[index];
     if (!part) return;
     activeArmorIndex = index;
@@ -1003,22 +1068,38 @@
     if (armorDetailMat) armorDetailMat.textContent = part.mat;
     if (armorDetailEra) armorDetailEra.textContent = part.era;
     if (armorStageHudText) armorStageHudText.textContent = part.hud;
+    if (armorPopStep) armorPopStep.textContent = part.step;
+    if (armorPopMat) armorPopMat.textContent = part.mat;
+    if (armorPopTitle) armorPopTitle.textContent = part.title.replace(/^\d+\s*\/\s*/, '');
+    if (armorPopDesc) armorPopDesc.textContent = part.text;
+    if (revealPopover) showArmorPopover(index);
   }
 
-  [...armorButtons, ...armorPins].forEach((el) => {
+  armorButtons.forEach((el) => {
     const idx = Number(el.dataset.armorIndex);
-    el.addEventListener('click', () => activateArmorPart(idx));
-    el.addEventListener('mouseenter', () => activateArmorPart(idx));
+    el.addEventListener('click', () => activateArmorPart(idx, true));
+    el.addEventListener('mouseenter', () => activateArmorPart(idx, false));
   });
+
+  armorPins.forEach((pin) => {
+    const idx = Number(pin.dataset.armorIndex);
+    pin.addEventListener('mouseenter', () => activateArmorPart(idx, true));
+    pin.addEventListener('focus', () => activateArmorPart(idx, true));
+    pin.addEventListener('click', () => activateArmorPart(idx, true));
+  });
+
+  if (armorStage) {
+    armorStage.addEventListener('mouseleave', hideArmorPopover);
+  }
 
   $('#armorPrevBtn')?.addEventListener('click', () => {
     const prev = activeArmorIndex <= 1 ? 8 : activeArmorIndex - 1;
-    activateArmorPart(prev);
+    activateArmorPart(prev, true);
   });
 
   $('#armorNextBtn')?.addEventListener('click', () => {
     const next = activeArmorIndex >= 8 ? 1 : activeArmorIndex + 1;
-    activateArmorPart(next);
+    activateArmorPart(next, true);
   });
 
   armorZoneBtns.forEach((btn) => {
@@ -1029,20 +1110,20 @@
         const match = zone === 'all' || el.dataset.zoneGroup === zone;
         el.classList.toggle('is-dimmed', !match);
       });
-      if (zone === 'head' && ![1, 2, 5, 6].includes(activeArmorIndex)) activateArmorPart(1);
-      if (zone === 'body' && ![3, 4, 7, 8].includes(activeArmorIndex)) activateArmorPart(3);
+      if (zone === 'head' && ![1, 2, 5, 6].includes(activeArmorIndex)) activateArmorPart(1, false);
+      if (zone === 'body' && ![3, 4, 7, 8].includes(activeArmorIndex)) activateArmorPart(3, false);
     });
   });
 
   $('#battleAddKabutoBtn')?.addEventListener('click', () => {
-    addToBag('samurai-helmet', 1, 'Kabuto Helmet', 524.95);
+    addToBag('samurai-helmet', 1, 'Kabuto Helmet', 524.95, 'assets/images/collector-kabuto.jpg');
     openBag();
   });
 
-  activateArmorPart(1);
+  activateArmorPart(1, false);
 
   /* ------------------------------------------------------------------------
-     Samurai Helmet PDP Controls (Section 13)
+     Samurai Helmet PDP Controls (Section 13 — 5 Distinct Variant Images)
      ------------------------------------------------------------------------ */
   const kabutoButtons = $$('.kabuto-thumb-btn');
   const helmetPriceEl = $('.helmet-price-row .price-current');
@@ -1050,6 +1131,10 @@
   const helmetSpotlightTitle = $('#helmetSpotlightTitle');
   const helmetQtyVal = $('#helmetQtyVal');
   const helmetBtnTotal = $('#helmetBtnTotal');
+  const helmetStageImg = $('#helmetStageImg');
+  const helmetSpecConst = $('#helmetSpecConst');
+  const helmetSpecFinish = $('#helmetSpecFinish');
+  const helmetSpecPack = $('#helmetSpecPack');
   let helmetQty = 1;
 
   function syncHelmetTotals() {
@@ -1063,9 +1148,11 @@
     btn.addEventListener('click', () => {
       kabutoButtons.forEach((b) => b.classList.remove('is-selected'));
       btn.classList.add('is-selected');
+      const nextImg = btn.dataset.stageImg || 'assets/images/collector-kabuto.jpg';
       selectedHelmetVariant = {
         variant: btn.dataset.variant,
-        price: Number(btn.dataset.price)
+        price: Number(btn.dataset.price),
+        image: nextImg
       };
       if (helmetPriceEl) {
         helmetPriceEl.textContent = formatMoney(selectedHelmetVariant.price);
@@ -1075,6 +1162,17 @@
       }
       if (helmetSpotlightTitle) {
         helmetSpotlightTitle.textContent = `${selectedHelmetVariant.variant.toUpperCase()} — ${formatMoney(selectedHelmetVariant.price)}`;
+      }
+      if (helmetSpecConst && btn.dataset.construction) helmetSpecConst.textContent = btn.dataset.construction;
+      if (helmetSpecFinish && btn.dataset.finish) helmetSpecFinish.textContent = btn.dataset.finish;
+      if (helmetSpecPack && btn.dataset.packaging) helmetSpecPack.textContent = btn.dataset.packaging;
+      if (helmetStageImg) {
+        helmetStageImg.classList.add('is-switching');
+        setTimeout(() => {
+          helmetStageImg.src = nextImg;
+          helmetStageImg.alt = `${selectedHelmetVariant.variant} Japanese collector armor piece`;
+          helmetStageImg.classList.remove('is-switching');
+        }, 120);
       }
       syncHelmetTotals();
     });
@@ -1095,7 +1193,7 @@
   });
 
   $('#helmetAddToBagBtn')?.addEventListener('click', () => {
-    addToBag('samurai-helmet', helmetQty, selectedHelmetVariant.variant, selectedHelmetVariant.price);
+    addToBag('samurai-helmet', helmetQty, selectedHelmetVariant.variant, selectedHelmetVariant.price, selectedHelmetVariant.image);
     openBag();
   });
 
@@ -1364,6 +1462,262 @@
     $('#kimonoGuideClose')?.addEventListener('click', closeModal);
   });
 
+  /* ------------------------------------------------------------------------
+     Men's Kimono & Hakama Collection (Section 9C)
+     ------------------------------------------------------------------------ */
+  const mensFilterBtns = $$('.mens-filter-btn');
+  const mensCards = $$('.mens-card');
+  const mensPairGrid = $('#mensPairGrid');
+
+  mensFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.mensFilter;
+      mensFilterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      mensCards.forEach((card) => {
+        const match = target === 'all' || card.dataset.mensType === target;
+        card.classList.toggle('is-filtered-out', !match);
+      });
+      if (mensPairGrid) {
+        const visibleMensPair = $$('.mens-card:not(.is-filtered-out)', mensPairGrid).length;
+        mensPairGrid.classList.toggle('is-single-visible', visibleMensPair === 1);
+      }
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    });
+  });
+
+  $$('.mens-add-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.mens-card');
+      const selectedSize = card ? ($('.size-pill.is-selected', card)?.dataset.size || 'L') : 'L';
+      const selectedFinish = card ? $('.obi-pill.is-selected', card)?.dataset.obi : '';
+      const variant = selectedFinish ? `Size ${selectedSize} • ${selectedFinish}` : `Size ${selectedSize}`;
+      addToBag(btn.dataset.productId, 1, variant);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Kyoto Craft Sanctuary Guild Switcher (Section 15)
+     ------------------------------------------------------------------------ */
+  const KYOTO_GUILDS = {
+    kilns: {
+      index: '01 / 04',
+      region: 'UJI & TOKONAME',
+      discipline: 'CERAMIC & TEA VESSELS',
+      title: 'ANAGAMA KILN MASTERS',
+      desc: 'Mineral-rich Shigaraki and Tokoname clays thrown by hand and wood-fired for seventy-two hours to seal warm natural ash glaze.',
+      spec: '1,260°C REDUCTION FIRING',
+      href: '#bestsellers',
+      linkText: 'VIEW LIVINGWARE \u2192',
+      image: 'assets/images/product-kyusu.jpg',
+      alt: 'Hand-thrown Tokoname reduction-fired clay kyusu teapot'
+    },
+    silks: {
+      index: '02 / 04',
+      region: 'NISHIJIN • KYOTO',
+      discipline: 'WOVEN SILK & TAILORING',
+      title: 'NISHIJIN TEXTILE LOOMS',
+      desc: 'Shuttle-woven chirimen silk crepe and plant-vat dyed ceremonial hakama crafted with yarn-dyed brocade obi motifs.',
+      spec: 'JACQUARD SHUTTLE SILK',
+      href: '#kimono-dresses',
+      linkText: 'EXPLORE SILK DRESSES \u2192',
+      image: 'assets/images/kimono-furisode.jpg',
+      alt: 'Crimson woven Kyoto silk kimono with floral embroidery'
+    },
+    forges: {
+      index: '03 / 04',
+      region: 'SEKI • GIFU GUILD',
+      discipline: 'FOLDED STEEL & ARMOR',
+      title: 'TAMAHAGANE FORGE HEARTH',
+      desc: 'Twelve-fold river-sand steel differentially hardened in pine charcoal and clay-tempered for razor hamon balance.',
+      spec: '12-FOLD CLAD BLADE STEEL',
+      href: '#swords',
+      linkText: 'INSPECT FORGED BLADES \u2192',
+      image: 'assets/images/sword-tachi-real.jpg',
+      alt: 'Hand-forged folded steel tachi katana blade'
+    },
+    sound: {
+      index: '04 / 04',
+      region: 'ASAKUSA • KYOTO',
+      discipline: 'ACOUSTIC LUTHIERY',
+      title: 'KEYAKI DRUM & WIND ATELIER',
+      desc: 'Seasoned zelkova timber shells, tensioned rawhide heads, and harvest-cured bamboo pitched for concert hall resonance.',
+      spec: 'AGE-CURED KEYAKI HEARTWOOD',
+      href: '#instruments',
+      linkText: 'AUDITION INSTRUMENTS \u2192',
+      image: 'assets/images/inst-taiko.jpg',
+      alt: 'Hand-carved keyaki wood Nagado-daiko taiko drum'
+    }
+  };
+
+  const kyotoGuildBtns = $$('.kyoto-guild-btn');
+  const kyotoGuildStage = $('#kyotoGuildStage');
+  let kyotoSwitchTimer = null;
+
+  function selectKyotoGuild(guildKey) {
+    const data = KYOTO_GUILDS[guildKey];
+    if (!data) return;
+
+    kyotoGuildBtns.forEach((btn) => {
+      const active = btn.dataset.guild === guildKey;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    const applyUpdate = () => {
+      if ($('#kyotoGuildIndex')) $('#kyotoGuildIndex').textContent = data.index;
+      if ($('#kyotoGuildRegion')) $('#kyotoGuildRegion').textContent = data.region;
+      if ($('#kyotoGuildDiscipline')) $('#kyotoGuildDiscipline').textContent = data.discipline;
+      if ($('#kyotoGuildTitle')) $('#kyotoGuildTitle').textContent = data.title;
+      if ($('#kyotoGuildDesc')) $('#kyotoGuildDesc').textContent = data.desc;
+      if ($('#kyotoGuildSpec')) $('#kyotoGuildSpec').textContent = data.spec;
+
+      const link = $('#kyotoGuildLink');
+      if (link) {
+        link.href = data.href;
+        link.textContent = data.linkText;
+      }
+
+      const img = $('#kyotoGuildImg');
+      if (img) {
+        img.src = data.image;
+        img.alt = data.alt;
+      }
+      kyotoGuildStage?.classList.remove('is-switching');
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !kyotoGuildStage) {
+      applyUpdate();
+      return;
+    }
+
+    kyotoGuildStage.classList.add('is-switching');
+    clearTimeout(kyotoSwitchTimer);
+    kyotoSwitchTimer = setTimeout(applyUpdate, 140);
+  }
+
+  kyotoGuildBtns.forEach((btn) => {
+    btn.addEventListener('click', () => selectKyotoGuild(btn.dataset.guild));
+  });
+
+  /* ------------------------------------------------------------------------
+     Traditional Japanese Archery Bow Used in Kyudo (Section 14B)
+     ------------------------------------------------------------------------ */
+  const KYUDO_VIEWS = {
+    full: {
+      hint: 'FULL BOW PROFILE',
+      img: 'assets/images/kyudo-yumi-main.jpg',
+      alt: 'Braced asymmetric Japanese smoked bamboo Kyudo Yumi longbow with indigo deerskin grip and two goose-feather bamboo Ya arrows',
+      hud: '01 UPPER LIMB — Longer 2/3 smoked bamboo arc stores smooth draw tension without hand shock.',
+      pin: '1'
+    },
+    limb: {
+      hint: 'UPPER RECURVE LIMB (URA-HAZU)',
+      img: 'assets/images/kyudo-detail-limb.jpg',
+      alt: 'Close-up of upper caramelized split-bamboo Yumi limb tip wrapped in rattan over charred cedar planks',
+      hud: 'UPPER LIMB — Seven-strip laminated madake bamboo reinforced with double cane rattan node bindings.',
+      pin: '1'
+    },
+    grip: {
+      hint: 'ASYMMETRIC NIGIRI GRIP (1/3 OFFSET)',
+      img: 'assets/images/kyudo-detail-grip.jpg',
+      alt: 'Close-up of indigo deerskin leather Nigiri grip set at the lower third of the Japanese Yumi bow',
+      hud: '02 NIGIRI GRIP — Offset one-third up from the bottom tip to guide natural yugaeri rotational release.',
+      pin: '2'
+    },
+    arrows: {
+      hint: 'FEATHER FLETCHED TAKE-YA ARROWS',
+      img: 'assets/images/kyudo-detail-arrows.jpg',
+      alt: 'Pair of natural barred goose-feather fletched bamboo Kyudo Ya arrows on dark stone plinth',
+      hud: '03 FLETCHED YA — Matched pair of balanced bamboo shafts fletched in opposing Haya & Otoya feathers.',
+      pin: '3'
+    }
+  };
+
+  const KYUDO_PIN_NOTES = {
+    '1': '01 UPPER LIMB — Longer 2/3 smoked bamboo arc stores smooth draw tension without hand shock.',
+    '2': '02 NIGIRI GRIP — Offset one-third up from the bottom tip to guide natural yugaeri rotational release.',
+    '3': '03 FLETCHED YA — Matched pair of balanced bamboo shafts fletched in opposing Haya & Otoya feathers.'
+  };
+
+  const kyudoStageImg = $('#kyudoStageImg');
+  const kyudoPinsLayer = $('#kyudoPinsLayer');
+  const kyudoStageHudText = $('#kyudoStageHudText');
+  const kyudoViewHint = $('#kyudoViewHint');
+  const kyudoViewBtns = $$('.kyudo-view-btn');
+  const kyudoPins = $$('.kyudo-pin');
+  const kyudoWeightBtns = $$('.kyudo-weight-btn');
+  const kyudoGripBtns = $$('.kyudo-grip-btn');
+  const kyudoPriceDisplay = $('#kyudoPriceDisplay');
+  const kyudoAddBagBtn = $('#kyudoAddBagBtn');
+  let kyudoWeight = '15 KG';
+  let kyudoGrip = 'Indigo Deerskin';
+  let kyudoPrice = 740.00;
+  let kyudoSwitchTimer = null;
+
+  function setActiveKyudoPin(pinId) {
+    kyudoPins.forEach((pin) => pin.classList.toggle('is-active', pin.dataset.kyudoPin === pinId));
+    if (kyudoStageHudText && KYUDO_PIN_NOTES[pinId]) {
+      kyudoStageHudText.textContent = KYUDO_PIN_NOTES[pinId];
+    }
+  }
+
+  kyudoPins.forEach((pin) => {
+    const activate = () => setActiveKyudoPin(pin.dataset.kyudoPin);
+    pin.addEventListener('mouseenter', activate);
+    pin.addEventListener('focus', activate);
+    pin.addEventListener('click', activate);
+  });
+
+  kyudoViewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const view = KYUDO_VIEWS[btn.dataset.kyudoView];
+      if (!view) return;
+      kyudoViewBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      if (kyudoViewHint) kyudoViewHint.textContent = view.hint;
+      if (kyudoStageHudText) kyudoStageHudText.textContent = view.hud;
+      kyudoPins.forEach((p) => p.classList.toggle('is-active', p.dataset.kyudoPin === view.pin));
+      kyudoPinsLayer?.classList.toggle('is-macro-view', btn.dataset.kyudoView !== 'full');
+
+      if (kyudoStageImg) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          kyudoStageImg.src = view.img;
+          kyudoStageImg.alt = view.alt;
+        } else {
+          kyudoStageImg.classList.add('is-switching');
+          clearTimeout(kyudoSwitchTimer);
+          kyudoSwitchTimer = setTimeout(() => {
+            kyudoStageImg.src = view.img;
+            kyudoStageImg.alt = view.alt;
+            kyudoStageImg.classList.remove('is-switching');
+          }, 120);
+        }
+      }
+    });
+  });
+
+  kyudoWeightBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      kyudoWeightBtns.forEach((b) => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+      kyudoWeight = btn.dataset.weight || '15 KG';
+      kyudoPrice = Number(btn.dataset.price || 740);
+      if (kyudoPriceDisplay) kyudoPriceDisplay.textContent = formatMoney(kyudoPrice);
+      if (kyudoAddBagBtn) kyudoAddBagBtn.textContent = `ADD YUMI BOW TO BAG \u2022 ${formatMoney(kyudoPrice)}`;
+    });
+  });
+
+  kyudoGripBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      kyudoGripBtns.forEach((b) => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+      kyudoGrip = btn.dataset.grip || 'Indigo Deerskin';
+    });
+  });
+
+  kyudoAddBagBtn?.addEventListener('click', () => {
+    addToBag('kyudo-yumi', 1, `${kyudoWeight} Draw \u2022 ${kyudoGrip}`, kyudoPrice, 'assets/images/kyudo-yumi-main.jpg');
+  });
+
   $('#newsletterForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const input = $('#newsletterEmail');
@@ -1568,12 +1922,32 @@
         }
       });
 
+      gsap.fromTo(
+        '#kyoto-banner .pre-footer-img',
+        { yPercent: -5, scale: 1.09 },
+        {
+          yPercent: 5,
+          scale: 1.09,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#kyoto-banner',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1
+          }
+        }
+      );
+
       // Staggered editorial card groups
       const staggerGroups = [
         '.cards-grid-3 .product-card',
         '.cards-grid-3 .category-card',
         '.kimono-dress-grid .dress-card',
+        '.mens-couture-grid .mens-card',
         '.instruments-grid .instrument-card',
+        '.kyudo-view-grid .kyudo-view-btn',
+        '.kyudo-spec-grid .kyudo-spec-tile',
+        '.kyoto-metrics-row .kyoto-metric',
         '.kimono-top-row .kimono-stage-card',
         '.kimono-top-row .kimono-atelier-box',
         '.samurai-specs-row .samurai-spec-tile',
@@ -1600,7 +1974,7 @@
       });
 
       // Spotlight & Footer cards
-      ['.split-feature', '.taiko-spotlight', '.turnaround-wide-card', '.battle-shell', '.helmet-studio-shell', '.pre-footer-card', '.footer-newsletter-card'].forEach((sel) => {
+      ['.split-feature', '.taiko-spotlight', '.turnaround-wide-card', '.battle-shell', '.helmet-studio-shell', '.kyudo-studio-shell', '.pre-footer-card', '.kyoto-guild-dock', '.footer-newsletter-card'].forEach((sel) => {
         $$(sel).forEach((el) => {
           gsap.from(el, {
             y: 26,
